@@ -2376,6 +2376,17 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .qlink a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .qlink.sm{margin-top:14px;font-size:11.5px;opacity:.85}
 .qlink.sm a{font-weight:400}
+/* 軽さのための調整 */
+html.lite #uw .sksea{display:none!important}
+html.lite #uw .skpan.skfade i{transition:none}
+html.scr #uw .sksea{animation-play-state:paused!important}
+.arch.zz .headL,.arch.off .headL{animation-play-state:paused}
+/* 寝ているとき: つつかれた反応(おなら・鼻ちょうちんが割れる) */
+@keyframes zzPf{0%,100%{transform:translateX(-57%) translateY(0)}25%{transform:translateX(-57%) translateY(-1.6%) scale(1.012)}55%{transform:translateX(-57%) translateY(.4%)}}
+.arch.zz.pf .slp{animation:zzPf .42s ease-out}
+@keyframes zzPop{0%{transform:scale(1.12);opacity:1}35%{transform:scale(1.7);opacity:.85}100%{transform:scale(2.1);opacity:0}}
+.arch.zz.pp .slU{animation:zzPop .26s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.arch.zz.pf .slp,.arch.zz.pp .slU{animation:none}.arch.zz.pp .slU{opacity:0}}
 </style>
 <script>
 (function(){
@@ -2534,9 +2545,19 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-if(!calmS){["a","b","c"].forEach(function(t){var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))})});
-SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")))}
-function mirror(){if(!SEA.length)return;var sy=Math.round(G.oy+.585*G.dh)+"px";SEA.forEach(function(S){for(var q=0;q<SEA.pa.length;q++){var cs=SEA.pa[q].style.cssText;if(S.a[q].style.cssText!==cs)S.a[q].style.cssText=cs}S.c.className=pan.className;S.w.style.setProperty("--sy",sy)})}
+var LITE=false;try{LITE=localStorage.getItem("liblite")==="1"}catch(e){}
+if(LITE)document.documentElement.classList.add("lite");
+function addSea(t){if(calmS||LITE)return;var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))});mirror()}
+SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")));
+function dropSea(){SEA.forEach(function(S){S.w.remove()});SEA.length=0}
+function mirror(){if(!SEA.length||!G)return;var sy=Math.round(G.oy+.585*G.dh)+"px";SEA.forEach(function(S){for(var q=0;q<SEA.pa.length;q++){var cs=SEA.pa[q].style.cssText;if(S.a[q].style.cssText!==cs)S.a[q].style.cssText=cs}S.c.className=pan.className;S.w.style.setProperty("--sy",sy)})}
+/* 端末が軽快に動くか調べる: 重ければ海の動きを減らし、余裕があれば波と雲の動きを足す */
+(function(){if(calmS)return;
+function fpsOf(cb){var n=0,t0=0;function f(t){if(!t0)t0=t;else n++;if(t-t0<2500)requestAnimationFrame(f);else cb(n/((t-t0)/1000))}requestAnimationFrame(f)}
+function lite(){dropSea();LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite","1")}catch(e){}}
+function start(){var site=document.getElementById("site");if(!site||site.hidden||document.hidden){setTimeout(start,800);return}
+setTimeout(function(){fpsOf(function(f1){if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
+if(!LITE){addSea("a");start()}})();
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}
@@ -2567,7 +2588,7 @@ function colorAt(f){
   return c}
 function render(){
   var c=CITIES[ci],d0=jst0(),m=DBG&&DBG.m!=null?DBG.m:(Date.now()-d0)/60000,wn=DBG&&DBG.w?DBG.w:wxT,w=WX[wn]||WX.clear;
-  var el=elevation(d0+m*60000,c[1],c[2]),st=sunTimes(d0,ci),sc=schedule(st);window.__skyEl=el;window.__skyPM=m>=720;document.dispatchEvent(new CustomEvent("skytone"));var nn=el<-6;if(nn!==lastNight){lastNight=nn;window.__skyNight=nn;document.dispatchEvent(new CustomEvent("skynight",{detail:nn}))};var mm=m<sc[0][0]?m+1440:m;
+  var el=elevation(d0+m*60000,c[1],c[2]),st=sunTimes(d0,ci),sc=schedule(st);window.__skyEl=el;window.__skyPM=m>=720;window.__skyM=m;document.dispatchEvent(new CustomEvent("skytone"));var nn=el<-6;if(nn!==lastNight){lastNight=nn;window.__skyNight=nn;document.dispatchEvent(new CustomEvent("skynight",{detail:nn}))};var mm=m<sc[0][0]?m+1440:m;
   for(i=0;i<sc.length-1&&!(mm>=sc[i][0]&&mm<sc[i+1][0]);i++);if(i>=sc.length-1)i=sc.length-2;
   var f=(mm-sc[i][0])/(sc[i+1][0]-sc[i][0]),wB=sm(f),A=sc[i][1],B=sc[i+1][1];
   for(k=0;k<10;k++){var o=k===A?1:0;if(k===B)o=A===B?1:wB;tl[k].style.opacity=o;tt[k].style.opacity=o}
@@ -2643,16 +2664,29 @@ new MutationObserver(function(){if(!site.hidden){geom();vt=0;render()}}).observe
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){vt=0;render()});
 window.__skyDbg=function(m,w,c){DBG=m===null?null:{m:m,w:w};if(c!=null){ci=c;sel.value=c}pan.className="skpan";render()};
 })();
-/* 夜は寝ているりばたん: 暗くなったら寝る / タップで起きて、5秒後にまた寝る */
+/* 夜(日本時間22:00〜翌6:00)は寝ているりばたん: 1回目おなら、2回目は鼻ちょうちんが割れ、3回目で起きる。起きて5秒後にまた寝る */
 (function(){
 var arch=document.querySelector("#profile .arch"),ph=arch&&arch.querySelector(".ph");if(!arch||!ph)return;
-var night=!!window.__skyNight,awake=false,tm=0,ready=false,loading=false,imgs=[].slice.call(arch.querySelectorAll(".slp img"));
-function apply(){var z=night&&!awake&&ready;arch.classList.toggle("zz",z);ph.setAttribute("aria-label",z?"眠っているりばたんのイラスト":"うんうんと頷く、りばたんのイラスト")}
+function isNight(){var m=window.__skyM;if(typeof m!=="number"){var d=new Date(Date.now()+9*36e5);m=d.getUTCHours()*60+d.getUTCMinutes()}return m>=1320||m<360}
+var night=isNight(),awake=false,tm=0,rt=0,ready=false,loading=false,taps=0,imgs=[].slice.call(arch.querySelectorAll(".slp img"));
+function apply(){var z=night&&!awake&&ready;arch.classList.toggle("zz",z);if(!z){arch.classList.remove("pf","pp");taps=0}ph.setAttribute("aria-label",z?"眠っているりばたんのイラスト":"うんうんと頷く、りばたんのイラスト")}
 function load(){if(loading)return;loading=true;var n=0;imgs.forEach(function(im){im.onload=im.onerror=function(){if(++n===imgs.length){ready=true;apply()}};im.src=im.dataset.src})}
-function wake(){if(!night)return;if(arch.classList.contains("zz")){window.__libWoke=1;setTimeout(function(){window.__libWoke=0},700)}awake=true;apply();clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}
-document.addEventListener("skynight",function(e){night=e.detail;awake=false;clearTimeout(tm);if(night)load();apply()});
-arch.addEventListener("pointerdown",wake);
-arch.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")wake()});
+function want(){try{return typeof window.__libWant!=="function"||window.__libWant()}catch(e){return true}}
+var AF=null,AP=null;try{AF=new Audio("onara.mp3");AF.preload="auto";AP=new Audio("pop.mp3");AP.preload="auto"}catch(e){}
+function snd(a){if(!a||!want())return;try{var x=a.cloneNode();x.volume=1;var p=x.play();if(p&&p.catch)p.catch(function(){});if(window.__libDuck)window.__libDuck(900)}catch(e){}}
+function wake(){awake=true;window.__libWoke=1;setTimeout(function(){window.__libWoke=0},700);apply();clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}
+function poke(e){
+if(!night)return;
+if(arch.classList.contains("zz")){
+taps++;clearTimeout(rt);rt=setTimeout(function(){taps=0},20000);
+if(taps===1){arch.classList.remove("pf");void arch.offsetWidth;arch.classList.add("pf");snd(AF);e.stopPropagation();e.preventDefault();return}
+if(taps===2){arch.classList.add("pp");snd(AP);e.stopPropagation();e.preventDefault();return}
+taps=0;wake();return}
+if(awake){clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}}
+document.addEventListener("skytone",function(){var n=isNight();if(n===night)return;night=n;awake=false;clearTimeout(tm);if(night)load();apply()});
+arch.addEventListener("click",poke,true);
+arch.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")poke(e)},true);
+if("IntersectionObserver" in window){try{new IntersectionObserver(function(en){arch.classList.toggle("off",!en[0].isIntersecting)}).observe(arch)}catch(e){}}
 if(night)load();apply();
 })();
 /* タイトル文字の色: 昼夜(太陽の高さ)に合わせて、なめらかに変える */

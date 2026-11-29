@@ -2329,8 +2329,12 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .arch.zz .slHd{animation:zzHead 4.8s ease-in-out infinite}
 .arch.zz .slU{animation:zzBub 4.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.arch.zz .slHd,.arch.zz .slU{animation:none}.arch .chr,.arch .slp{transition:none}}
-/* 海だけ揺れる */
-#uw .sksea{position:absolute;inset:0;pointer-events:none;filter:url(#seawv);-webkit-mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px));mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px))}
+/* 海だけ揺れる(transformだけ=軽い) */
+#uw .sksea{position:absolute;inset:0;pointer-events:none;will-change:transform;transform-origin:50% 60%;-webkit-mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px));mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px))}
+#uw .sksea.a{animation:seaA 9s ease-in-out infinite alternate}
+#uw .sksea.b{animation:seaB 7s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px)),repeating-linear-gradient(transparent 0,#000 10px,transparent 20px);mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px)),repeating-linear-gradient(transparent 0,#000 10px,transparent 20px);-webkit-mask-composite:source-in;mask-composite:intersect}
+@keyframes seaA{from{transform:translate3d(-5px,0,0) scale(1.012)}to{transform:translate3d(5px,-2px,0) scale(1.012)}}
+@keyframes seaB{from{transform:translate3d(7px,1px,0) scale(1.012)}to{transform:translate3d(-7px,-1px,0) scale(1.012)}}
 /* 空の場所: 1行目に場所のえらび、2行目に天気と日の出・日の入り */
 .skbar{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:2px 0 12px;font-size:12.5px}
 .skbar .skr1,.skbar .skr2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -2498,14 +2502,11 @@ h+='</div></div><i class="skscr"></i><i class="sksun"></i><i class="skmn"></i><i
 uw.innerHTML=h;
 var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope > i.skt")),tt=[].slice.call(pan.querySelectorAll(".sktn > i.skt")),wl={};
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
-/* 海の部分だけゆらゆら: 同じ絵をもう1枚重ね、水平線より下だけを波のようにゆがめる */
-var seaW=null,seaP=null,pa=null,pb=null,calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-if(!calmS){var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("width","0");sv.setAttribute("height","0");sv.setAttribute("aria-hidden","true");sv.style.cssText="position:absolute;width:0;height:0";
-sv.innerHTML='<filter id="seawv" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.045" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="24s" values="0.006 0.045;0.011 0.06;0.006 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>';
-seaW=document.createElement("div");seaW.className="sksea";seaW.setAttribute("aria-hidden","true");seaP=pan.cloneNode(true);seaW.appendChild(seaP);
-uw.insertBefore(sv,uw.querySelector(".skscr"));uw.insertBefore(seaW,uw.querySelector(".skscr"));
-pa=[pan].concat([].slice.call(pan.querySelectorAll("*")));pb=[seaP].concat([].slice.call(seaP.querySelectorAll("*")))}
-function mirror(){if(!seaW)return;for(var q=0;q<pa.length;q++)pb[q].style.cssText=pa[q].style.cssText;seaP.className=pan.className;seaW.style.setProperty("--sy",Math.round(G.oy+.585*G.dh)+"px")}
+/* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
+var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+if(!calmS){["a","b"].forEach(function(t){var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))})});
+SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")))}
+function mirror(){if(!SEA.length)return;var sy=Math.round(G.oy+.585*G.dh)+"px";SEA.forEach(function(S){for(var q=0;q<SEA.pa.length;q++){var cs=SEA.pa[q].style.cssText;if(S.a[q].style.cssText!==cs)S.a[q].style.cssText=cs}S.c.className=pan.className;S.w.style.setProperty("--sy",sy)})}
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}

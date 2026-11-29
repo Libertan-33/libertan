@@ -372,8 +372,9 @@ html.js .arch.rv .ph,html.js .arch.rv.in .ph,.arch .ph{filter:none!important;tra
 .arch::before,.arch::after,.arch .ph::before,.arch .ph::after,.arch.in .ph::after{content:none!important;display:none!important;animation:none!important;background:none!important}
 #menu .card .mi{display:block;width:auto;max-width:min(100%,104px);max-height:84px;height:auto;margin:8px auto 0;pointer-events:none}
 #menu .card.rec .mi{max-width:min(100%,150px);max-height:110px}
-.arch .headL{transform-origin:54.59% 64.02%;animation:nod 6s steps(1,end) 2s infinite}
-@keyframes nod{0%{transform:none}4%{transform:translateY(1.4%)}8%{transform:none}12%{transform:translateY(1.4%)}16%{transform:none}20%{transform:translateY(1.4%)}24%{transform:none}100%{transform:none}}
+.arch .headL{transform-origin:54.59% 64.02%;animation:nod 1.5s linear 0s infinite;will-change:transform}
+/* 張り子のように、ずっとなめらかに頷く(うなずいて、ふわっと戻って、少し余韻) */
+@keyframes nod{0%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}32%{transform:translateY(1.9%) rotate(2.4deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}64%{transform:translateY(-.35%) rotate(-.7deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}84%{transform:translateY(.25%) rotate(.3deg);animation-timing-function:ease-out}100%{transform:translateY(0) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.arch .headL{animation:none}}
 
 #veil{position:fixed;inset:0;background:#000;z-index:1;pointer-events:none;display:none;opacity:1;transition:opacity 2.8s ease-in-out}
@@ -2359,6 +2360,13 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .herotl .to{stroke-width:9}
 .herotl .to tspan{fill:var(--th,#2a3a66)!important;stroke:var(--th,#2a3a66)!important}
 .herotl .to{opacity:.62}
+/* 波と雲を、さりげなく分かる程度に大きく動かす */
+#uw .sksea.a{animation:seaA 6.5s ease-in-out infinite alternate}
+#uw .sksea.b{animation:seaB 5s ease-in-out infinite alternate}
+@keyframes seaA{from{transform:translate3d(-10px,1px,0) scale(1.02)}to{transform:translate3d(10px,-4px,0) scale(1.02)}}
+@keyframes seaB{from{transform:translate3d(13px,3px,0) scale(1.02)}to{transform:translate3d(-13px,-3px,0) scale(1.02)}}
+#uw .sksea.c{animation:skyC 28s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 var(--sy,60%),transparent calc(var(--sy,60%) + 60px));mask-image:linear-gradient(#000 var(--sy,60%),transparent calc(var(--sy,60%) + 60px))}
+@keyframes skyC{from{transform:translate3d(-22px,0,0) scale(1.06)}to{transform:translate3d(22px,-4px,0) scale(1.06)}}
 </style>
 <script>
 (function(){
@@ -2517,7 +2525,7 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-if(!calmS){["a","b"].forEach(function(t){var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))})});
+if(!calmS){["a","b","c"].forEach(function(t){var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))})});
 SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")))}
 function mirror(){if(!SEA.length)return;var sy=Math.round(G.oy+.585*G.dh)+"px";SEA.forEach(function(S){for(var q=0;q<SEA.pa.length;q++){var cs=SEA.pa[q].style.cssText;if(S.a[q].style.cssText!==cs)S.a[q].style.cssText=cs}S.c.className=pan.className;S.w.style.setProperty("--sy",sy)})}
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");

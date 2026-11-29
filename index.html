@@ -1751,7 +1751,7 @@ if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoi
 (function(){
 var hd=document.querySelector(".herotl");if(!hd)return;
 var logo=hd.querySelector(".logo");if(!logo)return;
-var box=document.createElement("div");box.className="bfly";box.setAttribute("aria-hidden","true");hd.appendChild(box);
+return;/* 蝶は出さない */var box=document.createElement("div");box.className="bfly";box.setAttribute("aria-hidden","true");hd.appendChild(box);
 var calm=false;try{calm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 var SETS=[["#E9B949","#FFF3C9"],["#E2765B","#FFD9CB"],["#6FB3DE","#E8F6FF"]];
 var SZ=[19,15,17],DIR=[1,1,-1],WS=[.55,.5,.43],PH=[0,.85,3.4],FL=[.34,.4,.37];
@@ -2329,6 +2329,19 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .arch.zz .slHd{animation:zzHead 4.8s ease-in-out infinite}
 .arch.zz .slU{animation:zzBub 4.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.arch.zz .slHd,.arch.zz .slU{animation:none}.arch .chr,.arch .slp{transition:none}}
+/* 海だけ揺れる */
+#uw .sksea{position:absolute;inset:0;pointer-events:none;filter:url(#seawv);-webkit-mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px));mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px))}
+/* 空の場所: 1行目に場所のえらび、2行目に天気と日の出・日の入り */
+.skbar{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:2px 0 12px;font-size:12.5px}
+.skbar .skr1,.skbar .skr2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.skbar label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.skbar select{border:1px solid currentColor;border-radius:99px;padding:5px 30px 5px 14px;font-weight:700;font-size:13px;background-position:calc(100% - 15px) 52%,calc(100% - 11px) 52%;background-size:4px 4px;min-height:32px}
+.skbar .skr2{gap:0;font-size:12px;opacity:.92}
+.skbar .skr2 span:empty{display:none}
+.skbar .skr2 span+span::before{content:"・";margin:0 .55em;opacity:.55}
+/* ようこそ吹き出し: タイトルの上に、ほかと重ならない専用の場所を取る */
+.herotl{padding-top:34px;margin-top:4px}
+.herotl .wel{top:2px;right:8px}
 </style>
 <script>
 (function(){
@@ -2485,13 +2498,21 @@ h+='</div></div><i class="skscr"></i><i class="sksun"></i><i class="skmn"></i><i
 uw.innerHTML=h;
 var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope > i.skt")),tt=[].slice.call(pan.querySelectorAll(".sktn > i.skt")),wl={};
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
+/* 海の部分だけゆらゆら: 同じ絵をもう1枚重ね、水平線より下だけを波のようにゆがめる */
+var seaW=null,seaP=null,pa=null,pb=null,calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+if(!calmS){var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("width","0");sv.setAttribute("height","0");sv.setAttribute("aria-hidden","true");sv.style.cssText="position:absolute;width:0;height:0";
+sv.innerHTML='<filter id="seawv" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.045" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="24s" values="0.006 0.045;0.011 0.06;0.006 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>';
+seaW=document.createElement("div");seaW.className="sksea";seaW.setAttribute("aria-hidden","true");seaP=pan.cloneNode(true);seaW.appendChild(seaP);
+uw.insertBefore(sv,uw.querySelector(".skscr"));uw.insertBefore(seaW,uw.querySelector(".skscr"));
+pa=[pan].concat([].slice.call(pan.querySelectorAll("*")));pb=[seaP].concat([].slice.call(seaP.querySelectorAll("*")))}
+function mirror(){if(!seaW)return;for(var q=0;q<pa.length;q++)pb[q].style.cssText=pa[q].style.cssText;seaP.className=pan.className;seaW.style.setProperty("--sy",Math.round(G.oy+.585*G.dh)+"px")}
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}
 var NOW=null;
 var veil=document.createElement("div");veil.id="skveil";veil.setAttribute("aria-hidden","true");site.appendChild(veil);
 var nav=document.querySelector("#site header nav"),bar=document.createElement("div");bar.className="skbar";
-bar.innerHTML='<label>空の場所 <select id="skcity" aria-label="空を合わせる場所"></select></label><span id="skwx"></span><span id="skup"></span><span id="skdn"></span>';
+bar.innerHTML='<div class="skr1"><label>空の場所 <select id="skcity" aria-label="空を合わせる場所"></select></label></div><div class="skr2"><span id="skwx"></span><span id="skup"></span><span id="skdn"></span></div>';
 if(nav&&nav.parentNode)nav.parentNode.insertBefore(bar,nav.nextSibling);
 var sel=bar.querySelector("select");CITIES.forEach(function(c,n){var o=document.createElement("option");o.value=n;o.textContent=c[0];sel.appendChild(o)});sel.value=ci;
 var tx=[].slice.call(document.querySelectorAll("#site header nav a,#profile .eyebrow,#profile h2,#profile .fold-btn,#profile .oshi")).concat([bar]);tx.forEach(function(e){e.classList.add("sk-hero")});
@@ -2539,7 +2560,7 @@ function render(){
   vcol=mixc(colorAt(.5),[244,246,248],.8);veil.style.setProperty("--vc",vcol.map(Math.round).join(","));
   var bt=fb?fb.getBoundingClientRect().bottom-site.getBoundingClientRect().top+8:700;if(bt>200&&Math.abs(bt-vt)>1){vt=bt;veil.style.top=vt+"px"}
   document.getElementById("skwx").textContent=WN[wn]||"";document.getElementById("skup").textContent="日の出 "+hhmm(st.up);document.getElementById("skdn").textContent="日の入り "+hhmm(st.dn);
-  paintText();
+  mirror();paintText();
 }
 /* 文字ごとに、その場所の絵の明るさ(明るい所と暗い所の両方)を見て、読みやすい色を選ぶ */
 var GL={T:GR.T.map(gdec),W:{}};for(var gn in GR.W)GL.W[gn]=gdec(GR.W[gn]);
@@ -2583,7 +2604,7 @@ geom();render();loadWx();
 pre("sky/t"+sc[j][1]+".webp");pre("sky/t"+sc[j+1][1]+".webp");
 var rest=[];for(var q=0;q<10;q++)rest.push("sky/t"+q+".webp");rest.push("sky/w-cloudy.webp","sky/w-rain.webp","sky/w-snow.webp");
 (window.requestIdleCallback||function(f){setTimeout(f,1500)})(function(){rest.forEach(pre)})})();
-setTimeout(function(){if(!calm)pan.className="skpan skfade"},300);
+setTimeout(function(){if(!calm)pan.className="skpan skfade";mirror()},300);
 setInterval(function(){if(!document.hidden&&!DBG)render()},20000);
 setInterval(function(){if(!document.hidden)loadWx()},1200000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){render()}});

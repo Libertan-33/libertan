@@ -2389,10 +2389,9 @@ html.scr #uw .sksea{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.arch.zz.pf .slp,.arch.zz.pp .slU{animation:none}.arch.zz.pp .slU{opacity:0}}
 /* おならの吹き出し(おしりからふわっと出る) */
 .arch .slp{container-type:inline-size}
-.arch .slp .slF{position:absolute;left:79%;top:73%;width:34%;aspect-ratio:1.55;display:flex;align-items:center;justify-content:center;border:.9cqw solid #2b2a29;border-radius:50%;background:radial-gradient(closest-side,#fbfcd9,#e6edaa);box-shadow:inset 0 -1.2cqw 0 rgba(150,160,60,.22);opacity:0;pointer-events:none;transform-origin:8% 92%;font:700 7.2cqw/1 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;color:#6b6f1c;letter-spacing:.04em;white-space:nowrap}
-.arch .slp .slF::before,.arch .slp .slF::after{content:"";position:absolute;border:.8cqw solid #2b2a29;border-radius:50%;background:#eef2bd}
-.arch .slp .slF::before{width:6cqw;height:6cqw;left:-4.5cqw;bottom:-5cqw}
-.arch .slp .slF::after{width:3.4cqw;height:3.4cqw;left:-8.4cqw;bottom:-9cqw}
+.arch .slp .slF{position:absolute;left:80%;top:72%;width:30%;aspect-ratio:120/105;opacity:0;pointer-events:none;transform-origin:10% 92%}
+.arch .slp .slF svg{position:static!important;display:block;width:100%;height:100%;overflow:visible;filter:none!important}
+.arch .slp .slF svg path,.arch .slp .slF svg circle{fill:#eef3b8!important;stroke:#2b2a29!important;stroke-width:3.4!important;vector-effect:none!important;opacity:1!important}
 @keyframes zzF{0%{opacity:0;transform:translate(-18%,18%) scale(.15)}16%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1;transform:translate(8%,-14%) scale(1.08)}100%{opacity:0;transform:translate(14%,-26%) scale(1.2)}}
 .arch.zz.pf .slF{animation:zzF 1.7s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.arch.zz.pf .slF{animation:none;opacity:0}}
@@ -2681,7 +2680,7 @@ var night=isNight(),awake=false,tm=0,rt=0,ready=false,loading=false,taps=0,imgs=
 function apply(){var z=night&&!awake&&ready;arch.classList.toggle("zz",z);if(!z){arch.classList.remove("pf","pp");taps=0}ph.setAttribute("aria-label",z?"眠っているりばたんのイラスト":"うんうんと頷く、りばたんのイラスト")}
 function load(){if(loading)return;loading=true;var n=0;imgs.forEach(function(im){im.onload=im.onerror=function(){if(++n===imgs.length){ready=true;apply()}};im.src=im.dataset.src})}
 function want(){try{return typeof window.__libWant!=="function"||window.__libWant()}catch(e){return true}}
-var sl=arch.querySelector(".slp");if(sl&&!sl.querySelector(".slF")){var ff=document.createElement("span");ff.className="slF";ff.setAttribute("aria-hidden","true");ff.textContent="ぷぅ〜";sl.appendChild(ff)}
+var sl=arch.querySelector(".slp");if(sl&&!sl.querySelector(".slF")){var ff=document.createElement("span");ff.className="slF";ff.setAttribute("aria-hidden","true");ff.innerHTML='<svg viewBox="0 0 120 105" aria-hidden="true"><defs><radialGradient id="slfg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fcfde6"/><stop offset="1" stop-color="#dfe8a4"/></radialGradient></defs><g style="fill:#eef3b8;stroke:#2b2a29;stroke-width:3.4;stroke-linejoin:round;opacity:1"><path d="M34 72C16 72 10 52 25 46C20 29 40 19 52 28C58 11 83 11 89 28C106 22 118 40 106 52C120 60 112 78 95 73C89 86 66 88 59 77C50 87 36 85 34 72Z"/><circle cx="22" cy="88" r="7"/><circle cx="9" cy="99" r="3.8"/></g></svg>';sl.appendChild(ff)}
 var AF=null,AP=null;try{AF=new Audio("onara.mp3");AF.preload="auto";AP=new Audio("pop.mp3");AP.preload="auto"}catch(e){}
 function snd(a){if(!a||!want())return;try{var x=a.cloneNode();x.volume=1;var p=x.play();if(p&&p.catch)p.catch(function(){});if(window.__libDuck)window.__libDuck(900)}catch(e){}}
 function wake(){awake=true;window.__libWoke=1;setTimeout(function(){window.__libWoke=0},700);apply();clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}

@@ -2385,16 +2385,38 @@ html.scr #uw .sksea{animation-play-state:paused!important}
 @keyframes zzPf{0%,100%{transform:translateX(-57%) translateY(0)}25%{transform:translateX(-57%) translateY(-1.6%) scale(1.012)}55%{transform:translateX(-57%) translateY(.4%)}}
 .arch.zz.pf .slp{animation:zzPf .42s ease-out}
 @keyframes zzPop{0%{transform:scale(1.12);opacity:1}35%{transform:scale(1.7);opacity:.85}100%{transform:scale(2.1);opacity:0}}
-.arch.zz.pp .slU{animation:zzPop .26s ease-out forwards}
+.arch.zz.pp .slU{animation:zzPop .16s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.arch.zz.pf .slp,.arch.zz.pp .slU{animation:none}.arch.zz.pp .slU{opacity:0}}
 /* おならの吹き出し(おしりからふわっと出る) */
 .arch .slp{container-type:inline-size}
 .arch .slp .slF{position:absolute;left:80%;top:72%;width:30%;aspect-ratio:120/105;opacity:0;pointer-events:none;transform-origin:10% 92%}
-.arch .slp .slF svg{position:static!important;display:block;width:100%;height:100%;overflow:visible;filter:none!important}
+.arch .slp .slF svg{position:static!important;display:block;width:100%;height:auto;overflow:visible;filter:none!important}
 .arch .slp .slF svg path,.arch .slp .slF svg circle{fill:#eef3b8!important;stroke:#2b2a29!important;stroke-width:3.4!important;vector-effect:none!important;opacity:1!important}
-@keyframes zzF{0%{opacity:0;transform:translate(-18%,18%) scale(.15)}16%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1;transform:translate(8%,-14%) scale(1.08)}100%{opacity:0;transform:translate(14%,-26%) scale(1.2)}}
+@keyframes zzF{0%{opacity:0;transform:translate(-18%,18%) scale(.15)}9%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1;transform:translate(8%,-14%) scale(1.08)}100%{opacity:0;transform:translate(14%,-26%) scale(1.2)}}
 .arch.zz.pf .slF{animation:zzF 1.7s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.arch.zz.pf .slF{animation:none;opacity:0}}
+/* 鼻ちょうちんが割れる: 輪・ギザギザの閃光・しぶき */
+.arch .slp .slX{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.arch .slp .slX .r{position:absolute;left:45.5%;top:56%;width:15%;height:0;padding-bottom:15%;box-sizing:content-box;border:3px solid #fff;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(40,60,110,.55),0 0 10px rgba(190,230,255,.9)}
+.arch .slp .slX .st{position:absolute;left:45.5%;top:56%;width:24%;height:auto;opacity:0;overflow:visible}
+.arch .slp .slX .st polygon{fill:#fffbd8;stroke:#2b2a29;stroke-width:3;stroke-linejoin:round}
+.arch .slp .slX i{position:absolute;left:45.5%;top:56%;width:4%;height:0;padding-bottom:4%;border-radius:50%;background:#e4f6ff;border:1.5px solid rgba(40,60,110,.7);opacity:0}
+@keyframes zzRing{0%{transform:translate(-50%,-50%) scale(.25);opacity:1}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+@keyframes zzStar{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}45%{transform:translate(-50%,-50%) scale(1.05);opacity:1}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+@keyframes zzDrop{0%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-120%) scale(1.1);opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-1000%) scale(.25);opacity:0}}
+.arch.zz.pp .slX .r{animation:zzRing .55s ease-out both}
+.arch.zz.pp .slX .st{animation:zzStar .5s ease-out both}
+.arch.zz.pp .slX i{animation:zzDrop .62s cubic-bezier(.15,.7,.3,1) both}
+@media (prefers-reduced-motion:reduce){.arch.zz.pp .slX .r,.arch.zz.pp .slX .st,.arch.zz.pp .slX i{animation:none;opacity:0}}
+/* 古い端末向けのささえ: inset/aspect-ratioが使えなくても崩れないように */
+#uw .skpan i,#uw .skhz,#uw .skfl,#uw .sktn,#uw .skwx,#uw .skscr,#uw .sksea{top:0;left:0;right:0;bottom:0}
+#uw .skpan{top:-6%;left:-6%;right:-6%;bottom:-6%}
+@supports not (aspect-ratio:1/1){.arch .slp{height:0;padding-bottom:106.35%}.arch .slp img.slB,.arch .slp .slHd{height:100%}}
+/* とても重い端末: 重ね合わせ・光・ぼかしを止める */
+html.lite2 #uw .sktn,html.lite2 #uw .sksun,html.lite2 #uw .skmn,html.lite2 #uw .skhz{display:none!important}
+html.lite2 .herotl .to{filter:none!important}
+html.lite2 .arch .headL,html.lite2 .wel{animation:none!important}
+html.lite2 .arch.zz .slHd,html.lite2 .arch.zz .slU{animation:none!important}
 </style>
 <script>
 (function(){
@@ -2553,7 +2575,9 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-var LITE=false;try{LITE=localStorage.getItem("liblite")==="1"}catch(e){}
+var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite","1");LITE=localStorage.getItem("liblite")==="1"}catch(e){}
+if(/[?&]lite=1/.test(QS))LITE=true;
+if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)LITE=true;
 if(LITE)document.documentElement.classList.add("lite");
 function addSea(t){if(calmS||LITE)return;var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))});mirror()}
 SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")));
@@ -2564,8 +2588,8 @@ function mirror(){if(!SEA.length||!G)return;var sy=Math.round(G.oy+.585*G.dh)+"p
 function fpsOf(cb){var n=0,t0=0;function f(t){if(!t0)t0=t;else n++;if(t-t0<2500)requestAnimationFrame(f);else cb(n/((t-t0)/1000))}requestAnimationFrame(f)}
 function lite(){dropSea();LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite","1")}catch(e){}}
 function start(){var site=document.getElementById("site");if(!site||site.hidden||document.hidden){setTimeout(start,800);return}
-setTimeout(function(){fpsOf(function(f1){if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
-if(!LITE){addSea("a");start()}})();
+setTimeout(function(){fpsOf(function(f1){if(LITE){if(f1<34)document.documentElement.classList.add("lite2");return}if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
+if(!LITE)addSea("a");start()})();
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}
@@ -2678,23 +2702,33 @@ var arch=document.querySelector("#profile .arch"),ph=arch&&arch.querySelector(".
 function isNight(){if(/[?&]sleep=1/.test(location.search))return true;var m=window.__skyM;if(typeof m!=="number"){var d=new Date(Date.now()+9*36e5);m=d.getUTCHours()*60+d.getUTCMinutes()}return m>=1320||m<360}
 var night=isNight(),awake=false,tm=0,rt=0,ready=false,loading=false,taps=0,imgs=[].slice.call(arch.querySelectorAll(".slp img"));
 function apply(){var z=night&&!awake&&ready;arch.classList.toggle("zz",z);if(!z){arch.classList.remove("pf","pp");taps=0}ph.setAttribute("aria-label",z?"眠っているりばたんのイラスト":"うんうんと頷く、りばたんのイラスト")}
-function load(){if(loading)return;loading=true;var n=0;imgs.forEach(function(im){im.onload=im.onerror=function(){if(++n===imgs.length){ready=true;apply()}};im.src=im.dataset.src})}
 function want(){try{return typeof window.__libWant!=="function"||window.__libWant()}catch(e){return true}}
-var sl=arch.querySelector(".slp");if(sl&&!sl.querySelector(".slF")){var ff=document.createElement("span");ff.className="slF";ff.setAttribute("aria-hidden","true");ff.innerHTML='<svg viewBox="0 0 120 105" aria-hidden="true"><defs><radialGradient id="slfg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fcfde6"/><stop offset="1" stop-color="#dfe8a4"/></radialGradient></defs><g style="fill:#eef3b8;stroke:#2b2a29;stroke-width:3.4;stroke-linejoin:round;opacity:1"><path d="M34 72C16 72 10 52 25 46C20 29 40 19 52 28C58 11 83 11 89 28C106 22 118 40 106 52C120 60 112 78 95 73C89 86 66 88 59 77C50 87 36 85 34 72Z"/><circle cx="22" cy="88" r="7"/><circle cx="9" cy="99" r="3.8"/></g></svg>';sl.appendChild(ff)}
-var AF=null,AP=null;try{AF=new Audio("onara.mp3");AF.preload="auto";AP=new Audio("pop.mp3");AP.preload="auto"}catch(e){}
-function snd(a){if(!a||!want())return;try{var x=a.cloneNode();x.volume=1;var p=x.play();if(p&&p.catch)p.catch(function(){});if(window.__libDuck)window.__libDuck(900)}catch(e){}}
+var sl=arch.querySelector(".slp");
+if(sl&&!sl.querySelector(".slF")){var ff=document.createElement("span");ff.className="slF";ff.setAttribute("aria-hidden","true");ff.innerHTML='<svg viewBox="0 0 120 105" aria-hidden="true"><g style="fill:#eef3b8;stroke:#2b2a29;stroke-width:3.4;stroke-linejoin:round;opacity:1"><path d="M34 72C16 72 10 52 25 46C20 29 40 19 52 28C58 11 83 11 89 28C106 22 118 40 106 52C120 60 112 78 95 73C89 86 66 88 59 77C50 87 36 85 34 72Z"/><circle cx="22" cy="88" r="7"/><circle cx="9" cy="99" r="3.8"/></g></svg>';sl.appendChild(ff);
+var fx=document.createElement("span");fx.className="slX";fx.setAttribute("aria-hidden","true");fx.innerHTML='<b class="r"></b><svg class="st" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0.0,-46.0 9.2,-22.2 32.5,-32.5 22.2,-9.2 46.0,0.0 22.2,9.2 32.5,32.5 9.2,22.2 0.0,46.0 -9.2,22.2 -32.5,32.5 -22.2,9.2 -46.0,0.0 -22.2,-9.2 -32.5,-32.5 -9.2,-22.2"/></svg><i style="--a:10deg"></i><i style="--a:50deg"></i><i style="--a:90deg"></i><i style="--a:130deg"></i><i style="--a:170deg"></i><i style="--a:210deg"></i><i style="--a:250deg"></i><i style="--a:290deg"></i><i style="--a:330deg"></i>';sl.appendChild(fx)}
+/* 音: 読み込み済みの音をWeb Audioで即座に鳴らす(遅れない)。使えない端末は普通のAudioで鳴らす */
+var BUF={},OFS={},POOL={};
+function cx(){try{return window.__sfxctx&&window.__sfxctx()}catch(e){return null}}
+function fetchSnd(n){if(!window.fetch||BUF[n])return;try{fetch(n).then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){var c=cx();if(!c)return rej();var q=c.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej)})}).then(function(b){var d=b.getChannelData(0),k=0;while(k<d.length&&Math.abs(d[k])<.04)k++;OFS[n]=Math.max(0,k/b.sampleRate-.004);BUF[n]=b}).catch(function(){})}catch(e){}}
+function mkPool(n){try{POOL[n]=[new Audio(n),new Audio(n)];POOL[n][0].preload=POOL[n][1].preload="auto";POOL[n].i=0}catch(e){}}
+function snd(n){if(!want())return;if(window.__libDuck)try{window.__libDuck(900)}catch(e){}
+var c=cx();if(c&&BUF[n]){try{var sn=c.createBufferSource(),g=c.createGain();sn.buffer=BUF[n];g.gain.value=1;sn.connect(g);g.connect(c.destination);sn.start(0,OFS[n]||0);return}catch(e){}}
+try{if(!POOL[n])mkPool(n);var a=POOL[n][POOL[n].i++%2];a.volume=1;a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function load(){if(!loading){loading=true;var n=0;imgs.forEach(function(im){im.onload=im.onerror=function(){if(++n===imgs.length){ready=true;apply()}};im.src=im.dataset.src})}fetchSnd("onara.mp3");fetchSnd("pop.mp3");mkPool("onara.mp3");mkPool("pop.mp3")}
 function wake(){awake=true;window.__libWoke=1;setTimeout(function(){window.__libWoke=0},700);apply();clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}
-function poke(e){
-if(!night)return;
+function poke(e,swallow){
+if(!night)return false;
 if(arch.classList.contains("zz")){
 taps++;clearTimeout(rt);rt=setTimeout(function(){taps=0},20000);
-if(taps===1){arch.classList.remove("pf");void arch.offsetWidth;arch.classList.add("pf");snd(AF);e.stopPropagation();e.preventDefault();return}
-if(taps===2){arch.classList.add("pp");snd(AP);e.stopPropagation();e.preventDefault();return}
-taps=0;wake();return}
-if(awake){clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}}
+if(taps===1){arch.classList.remove("pf");void arch.offsetWidth;arch.classList.add("pf");snd("onara.mp3");return swallow}
+if(taps===2){arch.classList.remove("pp");void arch.offsetWidth;arch.classList.add("pp");snd("pop.mp3");return swallow}
+taps=0;wake();return false}
+if(awake){clearTimeout(tm);tm=setTimeout(function(){awake=false;apply()},5000)}
+return false}
 document.addEventListener("skytone",function(){var n=isNight();if(n===night)return;night=n;awake=false;clearTimeout(tm);if(night)load();apply()});
-arch.addEventListener("click",poke,true);
-arch.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")poke(e)},true);
+/* タップ(click)をいちばん先に受ける。1・2回目は通常の返事を出さない */
+arch.addEventListener("click",function(e){if(poke(e,true)){e.stopPropagation();e.preventDefault()}},true);
+arch.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){if(poke(e,true)){e.stopPropagation();e.preventDefault()}}},true);
 if("IntersectionObserver" in window){try{new IntersectionObserver(function(en){arch.classList.toggle("off",!en[0].isIntersecting)}).observe(arch)}catch(e){}}
 if(night)load();apply();
 })();
@@ -2713,6 +2747,13 @@ function paint(){var el=window.__skyEl;if(typeof el!=="number")return;var r=stop
 hd.style.setProperty("--tf",css(mix(mix(r[0],r[1],.5),[255,255,255],.93)));hd.style.setProperty("--th","#16264f")}
 document.addEventListener("skytone",paint);paint();
 })();
+/* 診断用: URLに ?debug=1 を付けると、左上に端末の状態を表示する */
+(function(){if(!/[?&]debug=1/.test(location.search))return;
+var d=document.createElement("pre");d.style.cssText="position:fixed;left:4px;top:4px;z-index:99999;margin:0;padding:6px 8px;background:rgba(0,0,0,.78);color:#9f9;font:11px/1.45 monospace;border-radius:6px;pointer-events:none;white-space:pre-wrap;max-width:92vw";document.body.appendChild(d);
+var n=0,t0=performance.now(),fps=0;function f(t){n++;if(t-t0>1000){fps=n*1000/(t-t0);n=0;t0=t}requestAnimationFrame(f)}requestAnimationFrame(f);
+function sup(c){try{return CSS.supports(c)?"○":"×"}catch(e){return"?"}}
+setInterval(function(){var c=null;try{c=window.__sfxctx&&window.__sfxctx()}catch(e){}var h=document.documentElement.className;
+d.textContent="fps "+fps.toFixed(0)+" / dpr "+devicePixelRatio+"\n"+(navigator.userAgent.match(/(Chrome|Firefox|Version|SamsungBrowser)\/[\d.]+/g)||[]).join(" ")+"\ncores "+navigator.hardwareConcurrency+" mem "+navigator.deviceMemory+"\nlite "+/lite\b/.test(h)+" lite2 "+/lite2/.test(h)+" sea "+document.querySelectorAll(".sksea").length+"\naudioCtx "+(c?c.state:"none")+" snd "+(window.__libWant?window.__libWant():"-")+"\ninset"+sup("inset:0")+" aspect"+sup("aspect-ratio:1/1")+" mask"+sup("mask-image:linear-gradient(red,blue)")+" blend"+sup("mix-blend-mode:color")+" cq"+sup("container-type:inline-size")}, 700)})();
 </script>
 </body>
 </html>

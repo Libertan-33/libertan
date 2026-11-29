@@ -2667,7 +2667,7 @@ window.__skyDbg=function(m,w,c){DBG=m===null?null:{m:m,w:w};if(c!=null){ci=c;sel
 /* 夜(日本時間22:00〜翌6:00)は寝ているりばたん: 1回目おなら、2回目は鼻ちょうちんが割れ、3回目で起きる。起きて5秒後にまた寝る */
 (function(){
 var arch=document.querySelector("#profile .arch"),ph=arch&&arch.querySelector(".ph");if(!arch||!ph)return;
-function isNight(){var m=window.__skyM;if(typeof m!=="number"){var d=new Date(Date.now()+9*36e5);m=d.getUTCHours()*60+d.getUTCMinutes()}return m>=1320||m<360}
+function isNight(){if(/[?&]sleep=1/.test(location.search))return true;var m=window.__skyM;if(typeof m!=="number"){var d=new Date(Date.now()+9*36e5);m=d.getUTCHours()*60+d.getUTCMinutes()}return m>=1320||m<360}
 var night=isNight(),awake=false,tm=0,rt=0,ready=false,loading=false,taps=0,imgs=[].slice.call(arch.querySelectorAll(".slp img"));
 function apply(){var z=night&&!awake&&ready;arch.classList.toggle("zz",z);if(!z){arch.classList.remove("pf","pp");taps=0}ph.setAttribute("aria-label",z?"眠っているりばたんのイラスト":"うんうんと頷く、りばたんのイラスト")}
 function load(){if(loading)return;loading=true;var n=0;imgs.forEach(function(im){im.onload=im.onerror=function(){if(++n===imgs.length){ready=true;apply()}};im.src=im.dataset.src})}

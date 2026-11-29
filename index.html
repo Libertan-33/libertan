@@ -2490,7 +2490,7 @@ else fb(k===3?"位置情報の取得がタイムアウトしました。":"こ�
 var LABEL={d:"デイリー",w:"ウイークリー",m:"マンスリー",t:"総合"},NOTE={d:"毎日0時にリセット",w:"毎週月曜0時にリセット",m:"毎月1日0時にリセット",t:"これまでの総得点"};
 function open_(){
 if(document.getElementById("rkv"))return;
-var per="d",full=false,all=[],me,rank,total;
+var SNAP={},per="d",full=false,all=[],me,rank,total;
 var o=document.createElement("div");o.id="rkv";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","世界ランキング");
 o.innerHTML='<div class="rc"><h2>🌍 世界ランキング</h2><div class="tabs" role="tablist"></div><p class="me"><span class="mn"></span><b></b><span class="ms"></span></p><ol></ol><p class="nt"></p><div class="bt"><button type="button" class="mo"></button><button type="button" class="cl">とじる</button></div></div>';
 document.body.appendChild(o);
@@ -2502,6 +2502,8 @@ var data=null,fail=false,realN=0;
 function build(){var now=new Date(),T=myScore(per);me={c:myCC(),n:"変態No."+myNo(),s:T,me:true};
 var npc=npcs(per,now),real=[],mn=srvNo();
 if(data&&data.top)data.top.forEach(function(x){if(mn&&x.no===mn)return;try{real.push({c:x.cc||"",n:"変態No."+("000"+x.no).slice(-Math.max(4,String(x.no).length)),s:BigInt(x.s)})}catch(e){}});
+if(per==="d"){var ref=0n;real.forEach(function(x){if(x.s>ref)ref=x.s});if(!SNAP.d||SNAP.d<me.s)SNAP.d=SNAP.d||me.s;if(SNAP.d>ref)ref=SNAP.d;if(ref===0n)ref=myTot()/3n;
+var nm0=0n;npc.forEach(function(x){if(x.s>nm0)nm0=x.s});if(ref>0n&&nm0>0n){var tg=ref*125n/100n;npc.forEach(function(x){x.s=x.s*tg/nm0})}}
 all=npc.concat(real,[me]);all.sort(function(a,b){return a.s>b.s?-1:a.s<b.s?1:(a.me?1:b.me?-1:0)});
 var idx=all.indexOf(me),hidden=0;
 if(data&&data.mine!=null&&me.s>0n){var ah=+data.ahead||0,sm=me.s;try{sm=BigInt(data.mine)}catch(e){}var listed=real.filter(function(x){return x.s>sm}).length;hidden=Math.max(0,ah-listed)}
@@ -2514,7 +2516,7 @@ o.querySelector("ol").innerHTML=h;
 var mo=o.querySelector(".mo");mo.textContent=full?"上位だけ見る":"ぜんぶ見る";
 o.querySelector(".mn").innerHTML=flagH(me.c)+" "+esc(me.n);
 o.querySelector("b").textContent=LABEL[per]+" "+rank+"位";
-o.querySelector(".ms").textContent=me.s>0n?(total+"人中 ・ "+fmt(me.s)+"点"):(per==="t"?"まだ得点がありません。最初のページでキャラをタップ!":"この期間はまだ得点がありません");
+var up=all.indexOf(me)>0?all[all.indexOf(me)-1]:null,upT=up&&me.s>0n?" ・ 1つ上の"+up.n.slice(up.n.indexOf(" ")+1)+"まで あと"+fmt(up.s-me.s)+"点":"";o.querySelector(".ms").textContent=me.s>0n?(total+"人中 ・ "+fmt(me.s)+"点"+upT):(per==="t"?"まだ得点がありません。最初のページでキャラをタップ!":"この期間はまだ得点がありません");
 var nt='<small>'+LABEL[per]+':'+NOTE[per]+'</small>'+(on()&&fail?'<small>通信できなかったので、本物のユーザーは表示できていません</small>':'');
 o.querySelector(".nt").innerHTML=nt;
 var g=o.querySelector(".gps");if(myCC()&&!isEst()){if(g)g.remove();var gm0=o.querySelector(".gm");if(gm0)gm0.remove()}else if(!g){g=document.createElement("button");g.type="button";g.className="gps";g.textContent=isEst()?"📍 もう一度、位置情報で判定する":"📍 位置情報で国旗をつける";o.querySelector(".me").insertAdjacentElement("afterend",g);var gm=document.createElement("p");gm.className="gm";gm.textContent=isEst()?"いまの国旗は、端末の時刻設定からの推定です。":"位置情報は国の判定だけに使い、保存するのは国コードだけです。使わないと、顔の旗になります。";g.insertAdjacentElement("afterend",gm)}}

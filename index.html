@@ -1527,11 +1527,11 @@ try{VL=new Audio("lp.mp3");VL.preload="auto"}catch(e){}
 var want=window.__libWant?window.__libWant():true;if(!want&&sn)sn.style.display="none";
 function plain(){at(470,function(){on(ln[0])});at(1170,function(){on(ln[1])});at(1870,function(){on(ln[2])});at(2800,function(){on(e1)});at(4000,release)}
 function voiced(){var TL=[];
-var T1=[0.30,0.54,0.70,0.82,0.96,1.07,1.18,1.31,1.42,1.58],T2=[2.48,2.76,3.28,3.43,3.68,3.80,3.93,4.04,4.20,4.22],T3=[4.75,4.85,4.93,5.10,5.18,5.27,5.35,5.43,5.52,5.65,5.80];
+var T1=[0.30,0.54,0.70,0.82,0.96,1.07,1.18,1.31,1.42,1.58],T2=[2.48,2.92,3.28,3.43,3.68,3.85,3.93,4.04,4.15,4.20],T3=[4.75,4.85,4.93,5.10,5.18,5.27,5.35,5.43,5.52,5.65,5.80];
 function mk(el,T){var cs=el.querySelectorAll(".c"),i;el.classList.add("vx");for(i=0;i<cs.length;i++){cs[i].style.setProperty("--d","0s");TL.push({el:cs[i],t:T[Math.min(i,T.length-1)]})}}
 mk(ln[0],T1);mk(ln[1],T2);mk(ln[2],T3);
 var nx=0,eon=false,t0=Date.now();
-function tick(){if(done){return}var ct=VL&&!VL.paused?VL.currentTime:(Date.now()-t0)/1000+.35;ct+=.04;
+function tick(){if(done){return}var ct=VL&&!VL.paused?VL.currentTime:(Date.now()-t0)/1000+.35;ct-=.08;
 while(nx<TL.length&&TL[nx].t<=ct){TL[nx].el.classList.add("on2");nx++}
 if(!eon&&ct>=5.9){eon=true;on(e1)}
 if(nx<TL.length||!eon)requestAnimationFrame(tick)}
@@ -2437,10 +2437,12 @@ return{d:now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate()),w:mo
 /* 架空キャラ */
 function hash(i,k){return(Math.imul(i+1,2654435761)^Math.imul(k+7,40503))>>>0}
 /* 那由他級で争う: デイリー首位が1日の終わりで約1500那由他になる規模 */
-function baseOf(i){var k=NPC.length-1-i;return 23000000000000000000000000000000000000000000000000000n*(28n**BigInt(k))/(10n**BigInt(k))}
+var DAYTOP=1500n*(10n**60n);function baseOf(i){return DAYTOP*BigInt(400-i*6)/100n}
 /* 架空キャラの得点は UPH 時間に1回だけ更新される */
 var UPH=3;
-function gainDay(i,k){if(k<BASE_DN)return 0n;var g=BigInt(5+((i*7)%36)),j=BigInt(50+hash(i,k)%101);return baseOf(i)*g*j/100000n}
+/* 実力はほぼ拮抗(1位と30位で約1.5倍差)、日ごとに好調・不調の波(2日ごとに目標値が変わりなめらかに移る)+日々のゆらぎ */
+function form(i,k){var a=k>>1,r=k&1,x=hash(i,a)%1000,y=hash(i,a+1)%1000;return 70+((x*(2-r)+y*r)/2)*0.12+(hash(i,k+777)%21)-10}
+function gainDay(i,k){if(k<BASE_DN)return 0n;var sk=100-Math.floor(i*1.6),f=Math.round(form(i,k)*10);return DAYTOP*BigInt(sk*f)/10000n/15n}
 function npcs(per,now){var today=dn(now),i,k,r=[],frac=(Math.floor(now.getHours()/UPH)+1)/(24/UPH),fr=BigInt(Math.round(frac*1000));
 var start=per==="d"?today:per==="w"?today-((now.getDay()+6)%7):per==="m"?today-(now.getDate()-1):BASE_DN;
 for(i=0;i<NPC.length;i++){var s=per==="t"?baseOf(i):0n;for(k=Math.max(start,BASE_DN);k<today;k++)s+=gainDay(i,k);s+=gainDay(i,today)*fr/1000n;r.push({c:NPC[i][0],n:NPC[i][1],s:s})}return r}
@@ -2488,7 +2490,7 @@ else fb(k===3?"位置情報の取得がタイムアウトしました。":"こ�
 var LABEL={d:"デイリー",w:"ウイークリー",m:"マンスリー",t:"総合"},NOTE={d:"毎日0時にリセット",w:"毎週月曜0時にリセット",m:"毎月1日0時にリセット",t:"これまでの総得点"};
 function open_(){
 if(document.getElementById("rkv"))return;
-var per="t",full=false,all=[],me,rank,total;
+var per="d",full=false,all=[],me,rank,total;
 var o=document.createElement("div");o.id="rkv";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","世界ランキング");
 o.innerHTML='<div class="rc"><h2>🌍 世界ランキング</h2><div class="tabs" role="tablist"></div><p class="me"><span class="mn"></span><b></b><span class="ms"></span></p><ol></ol><p class="nt"></p><div class="bt"><button type="button" class="mo"></button><button type="button" class="cl">とじる</button></div></div>';
 document.body.appendChild(o);

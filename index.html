@@ -1527,7 +1527,7 @@ try{VL=new Audio("lp.mp3");VL.preload="auto"}catch(e){}
 var want=window.__libWant?window.__libWant():true;if(!want&&sn)sn.style.display="none";
 function plain(){at(470,function(){on(ln[0])});at(1170,function(){on(ln[1])});at(1870,function(){on(ln[2])});at(2800,function(){on(e1)});at(4000,release)}
 function voiced(){var TL=[];
-var T1=[0.30,0.54,0.70,0.82,0.96,1.07,1.18,1.31,1.42,1.58],T2=[2.48,2.76,3.28,3.43,3.68,3.80,3.93,4.04,4.20,4.22],T3=[4.73,4.84,4.95,5.08,5.20,5.30,5.40,5.50,5.62,5.75,5.87];
+var T1=[0.30,0.54,0.70,0.82,0.96,1.07,1.18,1.31,1.42,1.58],T2=[2.48,2.76,3.28,3.43,3.68,3.80,3.93,4.04,4.20,4.22],T3=[4.75,4.85,4.93,5.10,5.18,5.27,5.35,5.43,5.52,5.65,5.80];
 function mk(el,T){var cs=el.querySelectorAll(".c"),i;el.classList.add("vx");for(i=0;i<cs.length;i++){cs[i].style.setProperty("--d","0s");TL.push({el:cs[i],t:T[Math.min(i,T.length-1)]})}}
 mk(ln[0],T1);mk(ln[1],T2);mk(ln[2],T3);
 var nx=0,eon=false,t0=Date.now();
@@ -2377,7 +2377,7 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .qlink.sm{margin-top:14px;font-size:11.5px;opacity:.85}
 .qlink.sm a{font-weight:400}
 /* 軽さのための調整 */
-html.lite #uw .sksea{display:none!important}
+html.lite2 #uw .sksea{display:none!important}
 html.lite #uw .skpan.skfade i{transition:none}
 html.scr #uw .sksea{animation-play-state:paused!important}
 .arch.zz .headL,.arch.off .headL{animation-play-state:paused}
@@ -2575,21 +2575,21 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite","1");LITE=localStorage.getItem("liblite")==="1"}catch(e){}
+var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite","1");LITE=localStorage.getItem("liblite")==="1"||localStorage.getItem("liblite")==="2";if(localStorage.getItem("liblite")==="2")document.documentElement.classList.add("lite2")}catch(e){}
 if(/[?&]lite=[12]/.test(QS))LITE=true;if(/[?&]lite=2/.test(QS))document.documentElement.classList.add("lite2");
 if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)LITE=true;
 if(LITE)document.documentElement.classList.add("lite");
-function addSea(t){if(calmS||LITE)return;var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))});mirror()}
+function addSea(t){if(calmS||document.documentElement.classList.contains("lite2"))return;var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))});mirror()}
 SEA.pa=[pan].concat([].slice.call(pan.querySelectorAll("*")));
 function dropSea(){SEA.forEach(function(S){S.w.remove()});SEA.length=0}
 function mirror(){if(!SEA.length||!G)return;var sy=Math.round(G.oy+.585*G.dh)+"px";SEA.forEach(function(S){for(var q=0;q<SEA.pa.length;q++){var cs=SEA.pa[q].style.cssText;if(S.a[q].style.cssText!==cs)S.a[q].style.cssText=cs}S.c.className=pan.className;S.w.style.setProperty("--sy",sy)})}
 /* 端末が軽快に動くか調べる: 重ければ海の動きを減らし、余裕があれば波と雲の動きを足す */
 (function(){if(calmS)return;
 function fpsOf(cb){var n=0,t0=0;function f(t){if(!t0)t0=t;else n++;if(t-t0<2500)requestAnimationFrame(f);else cb(n/((t-t0)/1000))}requestAnimationFrame(f)}
-function lite(){dropSea();LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite","1")}catch(e){}}
+function lite(){LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite","1")}catch(e){}}
 function start(){var site=document.getElementById("site");if(!site||site.hidden||document.hidden){setTimeout(start,800);return}
-setTimeout(function(){fpsOf(function(f1){if(LITE){if(f1<34)document.documentElement.classList.add("lite2");return}if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
-if(!LITE)addSea("a");start()})();
+setTimeout(function(){fpsOf(function(f1){if(LITE){if(f1<34){document.documentElement.classList.add("lite2");dropSea();try{localStorage.setItem("liblite","2")}catch(e){}}return}if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1);lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
+addSea("a");start()})();
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}

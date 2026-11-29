@@ -2576,7 +2576,7 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite","1");LITE=localStorage.getItem("liblite")==="1"}catch(e){}
-if(/[?&]lite=1/.test(QS))LITE=true;
+if(/[?&]lite=[12]/.test(QS))LITE=true;if(/[?&]lite=2/.test(QS))document.documentElement.classList.add("lite2");
 if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)LITE=true;
 if(LITE)document.documentElement.classList.add("lite");
 function addSea(t){if(calmS||LITE)return;var w=document.createElement("div");w.className="sksea "+t;w.setAttribute("aria-hidden","true");var c=pan.cloneNode(true);w.appendChild(c);uw.insertBefore(w,uw.querySelector(".skscr"));SEA.push({w:w,c:c,a:[c].concat([].slice.call(c.querySelectorAll("*")))});mirror()}

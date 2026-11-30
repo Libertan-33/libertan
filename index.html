@@ -2579,7 +2579,7 @@ var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
 var SEA=[],calmS=false;try{calmS=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite","1");LITE=localStorage.getItem("liblite")==="1"||localStorage.getItem("liblite")==="2";if(localStorage.getItem("liblite")==="2")document.documentElement.classList.add("lite2")}catch(e){}
+var LITE=false,QS=location.search;try{if(/[?&]lite=0/.test(QS))localStorage.removeItem("liblite3");if(/[?&]lite=1/.test(QS))localStorage.setItem("liblite3","1");LITE=localStorage.getItem("liblite3")==="1"}catch(e){}
 if(/[?&]lite=[12]/.test(QS))LITE=true;if(/[?&]lite=2/.test(QS))document.documentElement.classList.add("lite2");
 if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)LITE=true;
 if(LITE)document.documentElement.classList.add("lite");
@@ -2590,10 +2590,10 @@ function mirror(){if(!SEA.length||!G)return;var sy=Math.round(G.oy+.585*G.dh)+"p
 /* 端末が軽快に動くか調べる: 重ければ海の動きを減らし、余裕があれば波と雲の動きを足す */
 (function(){if(calmS)return;
 function fpsOf(cb){var n=0,t0=0;function f(t){if(!t0)t0=t;else n++;if(t-t0<2500)requestAnimationFrame(f);else cb(n/((t-t0)/1000))}requestAnimationFrame(f)}
-function lite(){LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite","1")}catch(e){}}
+function lite(){LITE=true;document.documentElement.classList.add("lite");try{localStorage.setItem("liblite3","1")}catch(e){}}
 function start(){var site=document.getElementById("site");if(!site||site.hidden||document.hidden){setTimeout(start,800);return}
-setTimeout(function(){fpsOf(function(f1){if(LITE){if(f1<34){document.documentElement.classList.add("lite2");dropSea();try{localStorage.setItem("liblite","2")}catch(e){}}return}if(f1<40){lite();return}if(f1<54)return;addSea("b");addSea("c");setTimeout(function(){fpsOf(function(f2){if(f2<38){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1);lite()}else if(f2<50){SEA.slice(1).forEach(function(S){S.w.remove()});SEA.length=Math.min(SEA.length,1)}})},3500)})},5000)}
-addSea("a");start()})();
+setTimeout(function(){fpsOf(function(f1){if(LITE){return}if(f1<40){lite();return}if(f1<54)return;addSea("b");setTimeout(function(){fpsOf(function(f2){if(f2<50){var bb=SEA.filter(function(S){return S.w.classList.contains("b")})[0];if(bb){bb.w.remove();SEA.splice(SEA.indexOf(bb),1)}if(f2<38)lite()}})},3500)})},5000)}
+addSea("a");addSea("c");start()})();
 var tint=pan.querySelector(".sktn"),sun=uw.querySelector(".sksun"),moon=uw.querySelector(".skmn"),hazeEl=uw.querySelector(".skhz"),fl=uw.querySelector(".skfl");
 /* 絵を先に読み込む(扉を開ける前から) */
 function pre(u){var im=new Image();im.src=u}

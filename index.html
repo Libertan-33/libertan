@@ -2437,15 +2437,15 @@ return{d:now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate()),w:mo
 /* 架空キャラ */
 function hash(i,k){return(Math.imul(i+1,2654435761)^Math.imul(k+7,40503))>>>0}
 /* 那由他級で争う: デイリー首位が1日の終わりで約1500那由他になる規模 */
-var DAYTOP=1500n*(10n**60n);function baseOf(i){var k=NPC.length-1-i;return 23000000000000000000000000000000000000000000000000000n*(28n**BigInt(k))/(10n**BigInt(k))}
+var DAYTOP=1500n*(10n**60n),GDIV=3n;function baseOf(i){var k=NPC.length-1-i;return 23000000000000000000000000000000000000000000000000000n*(28n**BigInt(k))/(10n**BigInt(k))}
 /* 架空キャラの得点は UPH 時間に1回だけ更新される */
 var UPH=3;
 /* 実力はほぼ拮抗(1位と30位で約1.5倍差)、日ごとに好調・不調の波(2日ごとに目標値が変わりなめらかに移る)+日々のゆらぎ */
 function form(i,k){var a=k>>1,r=k&1,x=hash(i,a)%1000,y=hash(i,a+1)%1000;return 55+((x*(2-r)+y*r)/2)*0.1+(hash(i,k+777)%61)}
-function gainDay(i,k){if(k<BASE_DN)return 0n;var sk=96+hash(i,1)%9,f=Math.round(form(i,k)*10);return DAYTOP*BigInt(sk*f)/10000n/15n}
+function gainDay(i,k){if(k<BASE_DN)return 0n;var sk=96+hash(i,1)%9,f=Math.round(form(i,k)*10);return DAYTOP*BigInt(sk*f)/10000n/GDIV}
 function npcs(per,now){var today=dn(now),i,k,r=[],frac=(Math.floor(now.getHours()/UPH)+1)/(24/UPH),fr=BigInt(Math.round(frac*1000));
 var start=per==="d"?today:per==="w"?today-((now.getDay()+6)%7):per==="m"?today-(now.getDate()-1):BASE_DN;
-for(i=0;i<NPC.length;i++){var s=per==="t"?baseOf(i):0n;for(k=Math.max(start,BASE_DN);k<today;k++)s+=gainDay(i,k);s+=gainDay(i,today)*fr/1000n;r.push({c:NPC[i][0],n:NPC[i][1],s:s})}return r}
+for(i=0;i<NPC.length;i++){var s=per==="t"?baseOf(i):0n;for(k=Math.max(start,BASE_DN);k<today;k++)s+=gainDay(i,k);var st=Math.floor(now.getHours()/UPH)+1,fi=fr;if(st<24/UPH){fi=BigInt(Math.max(1,Math.round(frac*1000*(1+((hash(i,today*8+st)%41)-20)/100))));if(fi>999n)fi=999n}s+=gainDay(i,today)*fi/1000n;r.push({c:NPC[i][0],n:NPC[i][1],s:s})}return r}
 /* ---- 本物のユーザー(Supabase)---- */
 function on(){return!!(SB_URL&&SB_KEY)}
 function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -2490,7 +2490,7 @@ else fb(k===3?"位置情報の取得がタイムアウトしました。":"こ�
 var LABEL={d:"デイリー",w:"ウイークリー",m:"マンスリー",t:"総合"},NOTE={d:"毎日0時にリセット",w:"毎週月曜0時にリセット",m:"毎月1日0時にリセット",t:"これまでの総得点"};
 function open_(){
 if(document.getElementById("rkv"))return;
-var SNAP={},per="d",full=false,all=[],me,rank,total;
+var per="d",full=false,all=[],me,rank,total;
 var o=document.createElement("div");o.id="rkv";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","世界ランキング");
 o.innerHTML='<div class="rc"><h2>🌍 世界ランキング</h2><div class="tabs" role="tablist"></div><p class="me"><span class="mn"></span><b></b><span class="ms"></span></p><ol></ol><p class="nt"></p><div class="bt"><button type="button" class="mo"></button><button type="button" class="cl">とじる</button></div></div>';
 document.body.appendChild(o);
@@ -2502,8 +2502,10 @@ var data=null,fail=false,realN=0;
 function build(){var now=new Date(),T=myScore(per);me={c:myCC(),n:"変態No."+myNo(),s:T,me:true};
 var npc=npcs(per,now),real=[],mn=srvNo();
 if(data&&data.top)data.top.forEach(function(x){if(mn&&x.no===mn)return;try{real.push({c:x.cc||"",n:"変態No."+("000"+x.no).slice(-Math.max(4,String(x.no).length)),s:BigInt(x.s)})}catch(e){}});
-if(per==="d"){var ref=0n;real.forEach(function(x){if(x.s>ref)ref=x.s});if(!SNAP.d||SNAP.d<me.s)SNAP.d=SNAP.d||me.s;if(SNAP.d>ref)ref=SNAP.d;if(ref===0n)ref=myTot()/3n;
-var nm0=0n;npc.forEach(function(x){if(x.s>nm0)nm0=x.s});if(ref>0n&&nm0>0n){var tg=ref*125n/100n;npc.forEach(function(x){x.s=x.s*tg/nm0})}}
+if(per==="d"){/* ユーザーが1不可思議級でダントツになったら、上位のキャラ1〜2人が背後に迫る */
+var nx0=0n,a1=-1,a2=-1;npc.forEach(function(x,q){if(x.s>nx0)nx0=x.s});
+if(me.s>nx0&&me.s>0n){var ord=npc.map(function(x,q){return q}).sort(function(a,b){return npc[a].s>npc[b].s?-1:1});a1=ord[0];a2=ord[1];
+var d0=dn(now),p1=BigInt(90+hash(a1,d0)%8),p2=BigInt(80+hash(a2,d0)%8);npc[a1].s=me.s*p1/100n;if(hash(a2,d0)%3!==0)npc[a2].s=me.s*p2/100n}}
 all=npc.concat(real,[me]);all.sort(function(a,b){return a.s>b.s?-1:a.s<b.s?1:(a.me?1:b.me?-1:0)});
 var idx=all.indexOf(me),hidden=0;
 if(data&&data.mine!=null&&me.s>0n){var ah=+data.ahead||0,sm=me.s;try{sm=BigInt(data.mine)}catch(e){}var listed=real.filter(function(x){return x.s>sm}).length;hidden=Math.max(0,ah-listed)}

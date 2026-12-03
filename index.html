@@ -2604,10 +2604,14 @@ function close(){tm.forEach(clearTimeout);o.classList.remove("on");setTimeout(fu
 o.addEventListener("click",function(e){if(e.target.closest(".yx")){close();return}if(!o.classList.contains("fin"))all_()});
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on")})});
 lss("lib_yshown",y.k)}
-(function(){var tries=0;function go(){var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;if(!y||y.k!==yk||lsg("lib_yshown")===y.k||!/^\d+$/.test(y.s)||BigInt(y.s)<=0n)return;
-var site=document.getElementById("site");if(!site||site.hidden||document.documentElement.classList.contains("in-gate")||document.getElementById("rkv")||document.getElementById("lbn")){if(++tries<400)setTimeout(go,1200);return}
-setTimeout(function(){showY(y)},1500)}
-if(/[?&]ydemo=1/.test(location.search)){setTimeout(function(){showY({k:"2026-12-01",s:String(myTot()>0n?myTot():5n*(10n**63n))})},800)}else setTimeout(go,2500)})();
+(function(){var tries=0,vis=0,lastB=0;function go(){var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;if(!y||y.k!==yk||lsg("lib_yshown")===y.k||!/^\d+$/.test(y.s)||BigInt(y.s)<=0n)return;
+var now=Date.now(),site=document.getElementById("site");
+if(document.getElementById("lbn")||document.getElementById("rkv"))lastB=now;
+if(!site||site.hidden||document.documentElement.classList.contains("in-gate")){vis=0}else if(!vis)vis=now;
+/* ログインボーナス(扉を抜けて約2秒後に出る)とその後の得点報告が終わってから、結果発表を出す */
+if(!vis||now-vis<4200||(lastB&&now-lastB<1600)||document.getElementById("lbn")||document.getElementById("rkv")){if(++tries<2400)setTimeout(go,500);return}
+showY(y)}
+if(/[?&]ydemo=1/.test(location.search)){setTimeout(function(){showY({k:"2026-12-01",s:String(myTot()>0n?myTot():5n*(10n**63n))})},800)}else setTimeout(go,1500)})();
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".lrk");if(b){e.stopPropagation();open_()}},true);
 })();
 /* 扉の先のタイトル: ログインボーナスを閉じてから、霞が晴れて虹色が現れる */

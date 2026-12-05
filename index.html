@@ -2451,11 +2451,13 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .qlink a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .qlink.sm{margin-top:14px;font-size:11.5px;opacity:.85}
 #kuchikomi .kc-list{display:grid;gap:12px;margin:22px auto 0;max-width:640px;text-align:left}
-#kuchikomi .kc-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-#kuchikomi .kc-m{font-size:12px;color:var(--sub);margin:0 0 6px;letter-spacing:.04em}
-#kuchikomi .kc-m b{color:var(--ink);font-size:14px}
-#kuchikomi .kc-w{font-size:12px;margin:0 0 6px;color:var(--sub)}
-#kuchikomi .kc-b{margin:0;font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+#kuchikomi .kc-c{position:relative;background:#fffdf4 repeating-linear-gradient(transparent 0,transparent 31px,rgba(120,150,190,.28) 31px,rgba(120,150,190,.28) 32px);border:1px solid rgba(0,0,0,.12);border-radius:4px 14px 6px 12px;padding:6px 16px 6px 22px;box-shadow:0 2px 6px rgba(60,40,10,.12);font-family:"Yomogi","Zen Kurenaido","Kosugi Maru",sans-serif;color:#33302a}
+#kuchikomi .kc-c::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(210,90,90,.35)}
+#kuchikomi .kc-c:nth-child(even){transform:rotate(.5deg)}#kuchikomi .kc-c:nth-child(odd){transform:rotate(-.4deg)}
+#kuchikomi .kc-m{font-size:13px;color:#6b6558;margin:0;line-height:32px;letter-spacing:.04em}
+#kuchikomi .kc-m b{color:#33302a;font-size:17px}
+#kuchikomi .kc-w{font-size:13px;margin:0;line-height:32px;color:#6b6558}
+#kuchikomi .kc-b{margin:0;font-size:17px;line-height:32px;white-space:pre-wrap;word-break:break-word}
 #kuchikomi .kc-empty{margin:22px 0 0;color:var(--sub);line-height:1.9;text-wrap:balance}
 #kuchikomi .kc-write{margin:22px auto 0;display:flex}
 #kuchikomi .kc-note{margin:10px 0 0;font-size:11.5px;color:var(--sub);text-align:center}

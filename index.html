@@ -1139,11 +1139,11 @@ p,li,dd{text-wrap:pretty}
 <div class="kc-f"><label for="kcNick">ニックネーム</label><input id="kcNick" maxlength="20" autocomplete="off" placeholder="空欄なら「匿名さん」になります"></div>
 <div class="kc-f"><span class="kc-l">年代</span><div class="kc-ch" data-k="age"><button type="button">10代</button><button type="button">20代</button><button type="button">30代</button><button type="button">40代</button><button type="button">50代</button><button type="button">60代以上</button><button type="button" class="on">ひみつ</button></div></div>
 <div class="kc-f"><span class="kc-l">性別 <em>（任意）</em></span><div class="kc-ch" data-k="sex"><button type="button">女性</button><button type="button">男性</button><button type="button">その他</button><button type="button" class="on">ひみつ</button></div></div>
-<div class="kc-f"><label for="kcWhat">何をお願いしましたか？ <b>＊</b></label><input id="kcWhat" maxlength="60" autocomplete="off" placeholder="例）散歩の付き添い"></div>
+<div class="kc-f"><span class="kc-l">どのレンタルをお願いしましたか？ <b>＊</b></span><div class="kc-rad" id="kcWhat" role="radiogroup"></div></div>
 <div class="kc-f"><label for="kcMsg">感想 <b>＊</b></label>
-<div class="kc-hint" aria-label="書き出しのヒント"><span>書き出しのヒント（タップで入ります）</span><button type="button">頼んだきっかけは、</button><button type="button">当日は、</button><button type="button">やってみて、</button><button type="button">また、</button></div>
+<div class="kc-eg"><span>記入例</span>「〇〇のことを相談したけど、沢山聞いてくれてありがたくて、どんどんお話してしまいました。とてもスッキリしました。」</div>
 <textarea id="kcMsg" rows="5" maxlength="400" placeholder="ひとことでも大丈夫です"></textarea><div class="kc-cnt"><span id="kcCnt">0</span> / 400</div>
-<details class="kc-ex"><summary>記入例を見る（書き方の参考です）</summary><p>【書き方の例】<br>① どんなときに、なぜ頼みましたか<br>② 当日はどんな時間でしたか<br>③ 頼んでよかったこと・ひとこと</p></details></div>
+</div>
 <input class="kc-hp" id="kcHp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="kc-warn">お名前・電話番号・住所などの個人情報は書かないでください。公開前に確認し、内容によっては掲載しないことがあります。</p>
 <p class="kc-err" id="kcErr" role="alert" hidden></p>
@@ -2476,15 +2476,14 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 #kcm input:not(.kc-hp),#kcm textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#222}
 #kcm textarea{resize:vertical;line-height:1.7}
 #kcm .kc-ch{display:flex;flex-wrap:wrap;gap:7px}
-#kcm .kc-ch button,#kcm .kc-hint button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+#kcm .kc-ch button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 #kcm .kc-ch button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#kcm .kc-hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
-#kcm .kc-hint span{width:100%;font-size:11.5px;color:var(--sub)}
-#kcm .kc-hint button{font-size:12.5px;padding:5px 11px}
+#kcm .kc-eg{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.05);font-size:13px;line-height:1.8;color:var(--sub)}
+#kcm .kc-eg span{display:inline-block;margin-right:.6em;padding:0 8px;border-radius:999px;background:var(--acc);color:var(--accfg);font-size:11px;letter-spacing:.1em}
+#kcm .kc-rad{display:flex;flex-direction:column;gap:7px}
+#kcm .kc-rad button{font:inherit;font-size:14.5px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+#kcm .kc-rad button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 #kcm .kc-cnt{text-align:right;font-size:11px;color:var(--sub);margin-top:2px}
-#kcm .kc-ex{margin-top:8px;font-size:12.5px;color:var(--sub)}
-#kcm .kc-ex summary{cursor:pointer}
-#kcm .kc-ex p{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.05);line-height:1.8}
 #kcm .kc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #kcm .kc-warn{font-size:11.5px;line-height:1.7;color:var(--sub);margin:0 0 12px}
 #kcm .kc-err{color:#c0392b;font-size:13px;margin:0 0 10px}
@@ -2921,21 +2920,24 @@ document.getElementById("kcOpen").addEventListener("click",openM);
 m.addEventListener("click",function(e){if(e.target.closest("[data-x]"))closeM()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)closeM()});
 [].forEach.call(m.querySelectorAll(".kc-ch"),function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(g.children,function(x){x.classList.remove("on")});b.classList.add("on");val[g.dataset.k]=b.textContent})});
-m.querySelector(".kc-hint").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;msg.value+=(msg.value&&!/\n$/.test(msg.value)?"\n":"")+b.textContent;msg.focus();cnt.textContent=msg.value.length});
+var FB=["結果を出さないお悩み相談","りばたんとお食事","りばたんとアパレル","りばたんとカラオケ","りばたんと接客","ビジネスりばたん","リモートりばたん","その他でりばたん"];
+function buildRad(){var box=document.getElementById("kcWhat"),names=[].map.call(document.querySelectorAll("#menu .grid .card h3"),function(h){return h.textContent.replace(/\s+/g,"")}).filter(Boolean);if(names.length<3)names=FB;box.innerHTML="";val.what="";names.concat(["ほかの内容"]).forEach(function(n){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.textContent=n;box.appendChild(b)})}
+document.getElementById("kcWhat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on");x.setAttribute("aria-checked","false")});b.classList.add("on");b.setAttribute("aria-checked","true");val.what=b.textContent});
+buildRad();
 msg.addEventListener("input",function(){cnt.textContent=msg.value.length});
 function fail(t){er.textContent=t;er.hidden=false}
 f.addEventListener("submit",function(e){e.preventDefault();er.hidden=true;
 if(document.getElementById("kcHp").value)return;
-var what=document.getElementById("kcWhat").value.trim(),text=msg.value.trim();
-if(!what)return fail("「何をお願いしましたか？」を書いてください");
+var what=val.what,text=msg.value.trim();
+if(!what)return fail("お願いしたレンタルを選んでください");
 if(text.length<10)return fail("感想を10文字以上で書いてください（今 "+text.length+" 文字）");
-if(/(\d[\d\-\s]{8,}\d|https?:\/\/|@[\w.]+\.[a-z]{2,})/i.test(what+text))return fail("電話番号・URL・メールアドレスは書かないでください");
+if(/(\d[\d\-\s]{8,}\d|https?:\/\/|@[\w.]+\.[a-z]{2,})/i.test(text+document.getElementById("kcNick").value))return fail("電話番号・URL・メールアドレスは書かないでください");
 var last=0,n=0;try{last=+localStorage.getItem("kc_last")||0;n=+localStorage.getItem("kc_n_"+new Date().toDateString())||0}catch(x){}
 if(Date.now()-last<60000)return fail("続けての投稿は、少し時間をあけてください");if(n>=3)return fail("投稿は1日3回までです");
 var fd=new FormData(),E=KC.ENT;fd.append(E.nick,document.getElementById("kcNick").value.trim()||"匿名さん");fd.append(E.age,val.age);fd.append(E.sex,val.sex);fd.append(E.what,what);fd.append(E.msg,text);
 var go=document.getElementById("kcGo");go.disabled=true;go.textContent="送信中…";
 fetch(KC.FORM,{method:"POST",mode:"no-cors",body:fd}).then(function(){try{localStorage.setItem("kc_last",String(Date.now()));localStorage.setItem("kc_n_"+new Date().toDateString(),String(n+1))}catch(x){}
-f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";val={age:"ひみつ",sex:"ひみつ"};[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
+f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";buildRad();val={age:"ひみつ",sex:"ひみつ"};[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
 .catch(function(){fail("送信できませんでした。通信を確認してもう一度お試しください")}).then(function(){go.disabled=false;go.textContent="この内容で送る"})});
 /* 公開された口コミ(シートの「公開」列に○がある行だけ) */
 function csv(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}else if(ch==="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!=="\r")c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}

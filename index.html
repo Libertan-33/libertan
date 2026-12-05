@@ -1109,6 +1109,18 @@ p,li,dd{text-wrap:pretty}
 </div>
 </section>
 
+<section id="kuchikomi" hidden>
+<div class="wrap">
+<p class="eyebrow">VOICE BOARD</p>
+<h2>みんなの口コミ</h2>
+<p class="lead">使ってみた感想を、ひとこと残せます<br>ニックネーム・匿名OK／1分で書けます</p>
+<div class="kc-list" id="kcList" aria-live="polite"></div>
+<p class="kc-empty" id="kcEmpty" hidden>まだ口コミはありません<br>最初のひとりになりませんか？</p>
+<button class="btn kc-write" type="button" id="kcOpen">✎ 口コミを書く</button>
+<p class="kc-note">投稿は、確認してから公開します</p>
+</div>
+</section>
+
 <section id="thanks">
 <div class="wrap">
 <p class="eyebrow">THANKS</p>
@@ -1122,23 +1134,12 @@ p,li,dd{text-wrap:pretty}
 <button class="fold-x" type="button" data-for="f-thanks">とじる</button></div></div>
 </div>
 </section>
-<section id="kuchikomi" hidden>
-<div class="wrap">
-<p class="eyebrow">VOICE BOARD</p>
-<h2>みんなの口コミ</h2>
-<p class="lead">使ってみた感想を、ひとこと残せます<br>ニックネーム・匿名OK／1分で書けます</p>
-<div class="kc-list" id="kcList" aria-live="polite"></div>
-<p class="kc-empty" id="kcEmpty" hidden>まだ口コミはありません<br>最初のひとりになりませんか？</p>
-<button class="btn kc-write" type="button" id="kcOpen">✎ 口コミを書く</button>
-<p class="kc-note">投稿は、確認してから公開します</p>
-</div>
-</section>
 <div id="kcm" hidden role="dialog" aria-modal="true" aria-label="口コミを書く"><div class="kc-bg" data-x="1"></div><form class="kc-card" id="kcForm" novalidate>
 <button type="button" class="kc-x" data-x="1" aria-label="閉じる">×</button>
 <p class="kc-t">口コミを書く</p><p class="kc-s">できるところだけでOK。<b>＊</b>だけは書いてね</p>
 <div class="kc-f"><label for="kcNick">ニックネーム</label><input id="kcNick" maxlength="20" autocomplete="off" placeholder="空欄なら「匿名さん」になります"></div>
 <div class="kc-f"><span class="kc-l">年代</span><div class="kc-ch" data-k="age"><button type="button">10代</button><button type="button">20代</button><button type="button">30代</button><button type="button">40代</button><button type="button">50代</button><button type="button">60代以上</button><button type="button" class="on">ひみつ</button></div></div>
-<div class="kc-f"><span class="kc-l">性別 <em>（任意）</em></span><div class="kc-ch" data-k="sex"><button type="button">女性</button><button type="button">男性</button><button type="button">その他</button><button type="button" class="on">ひみつ</button></div></div>
+<div class="kc-f"><span class="kc-l">性別</span><div class="kc-ch" data-k="sex"><button type="button">女性</button><button type="button">男性</button><button type="button">その他</button><button type="button" class="on">ひみつ</button></div></div>
 <div class="kc-f"><span class="kc-l">どのレンタルをお願いしましたか？ <b>＊</b></span><div class="kc-rad" id="kcWhat" role="radiogroup"></div></div>
 <div class="kc-f"><label for="kcMsg">感想 <b>＊</b></label>
 <div class="kc-eg"><span>記入例</span>「〇〇のことを相談したけど、沢山聞いてくれてありがたくて、どんどんお話してしまいました。とてもスッキリしました。」</div>

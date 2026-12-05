@@ -2912,7 +2912,7 @@ d.textContent="fps "+fps.toFixed(0)+" / dpr "+devicePixelRatio+"\n"+(navigator.u
 <script>
 (function(){
 /* 口コミ掲示板。設定が入るまで非表示。FORM=Googleフォームの送信先(formResponse)、ENT=各質問のentry番号、CSV=公開用シートのCSV */
-var KC={FORM:"",ENT:{nick:"",age:"",sex:"",what:"",msg:""},CSV:""};
+var KC={FORM:"",ENT:{nick:"",age:"",sex:"",what:"",msg:""},CSV:"",ITEMS:[]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,age,sex,what,msg}] */
 var sec=document.getElementById("kuchikomi");if(!sec||!KC.FORM)return;sec.hidden=false;
 var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ"};
 function openM(){f.hidden=false;dn.hidden=true;er.hidden=true;m.hidden=false;document.body.style.overflow="hidden"}
@@ -2945,7 +2945,7 @@ function more(){var mb=list.querySelector(".kc-more");if(mb)mb.remove();rows.sli
 if(KC.CSV){fetch(KC.CSV,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var T=csv(t),h=T.shift()||[],ix=function(k){for(var i=0;i<h.length;i++)if(h[i].indexOf(k)>-1)return i;return -1},c={t:ix("タイムスタンプ"),nick:ix("ニックネーム"),age:ix("年代"),sex:ix("性別"),what:ix("レンタル内容"),msg:ix("感想"),pub:ix("公開")};
 if(c.pub<0||c.msg<0){em.hidden=false;return}
 rows=T.filter(function(r){return /^(○|〇|TRUE|公開|ok|OK)$/.test((r[c.pub]||"").trim())&&(r[c.msg]||"").trim()}).map(function(r){return{nick:r[c.nick],age:r[c.age],sex:r[c.sex],what:r[c.what],msg:r[c.msg]}}).reverse();
-if(!rows.length){em.hidden=false;return}more()}).catch(function(){em.hidden=false})}else em.hidden=false;
+if(!rows.length){em.hidden=false;return}more()}).catch(function(){em.hidden=false})}else if(KC.ITEMS.length){rows=KC.ITEMS.slice().reverse();more()}else em.hidden=false;
 })();
 </script>
 </body>

@@ -1382,8 +1382,10 @@ function relC(){if(DSH){var dh=DSH;DSH=null;dsCharge(0);dsAward(1,dh.x,dh.y);ret
 function dsCatch(ev){if(g.hidden||window.__still||!DS.a||DS.cg===DS.ci)return false;var tg=ev.target;if(tg&&tg.closest&&tg.closest("button,a,input,textarea,select,[role=button],#start,#snd,#gesc"))return false;var dx=ev.clientX-DS.cx,dy=ev.clientY-DS.cy;if(dx*dx+dy*dy>62*62)return false;
 DS.cg=DS.ci;DSH={t0:performance.now(),x:DS.cx,y:DS.cy};if(!DXA){try{DXA=new Audio("boom1-echo-loud.mp3");DXA.preload="auto";DXA.load()}catch(e){}}if(!DXA2){try{DXA2=new Audio("boom-loud.mp3");DXA2.preload="auto";DXA2.load()}catch(e){}}dsUnl();if(!DCH){try{DCH=new Audio("charge-bass2.mp3");DCH.preload="auto";DCH.load()}catch(e){}}dsCharge(1);rareVoice();dsLoadX();if(!BA){try{BA=new Audio("blow.mp3");BA.preload="auto";BA.load()}catch(e){}}lpLoad();try{if(navigator.vibrate)navigator.vibrate([20,20,40])}catch(e){}return true}
 var DSH=null,DXA=null,DXA2=null,DCH=null,EXP=[],DXB=[],DXL=0,RAREA=null;
-function rareVoice(){try{if(window.__libWant&&!window.__libWant())return;if(!RAREA){RAREA=new Audio("rare.mp3");RAREA.preload="auto"}RAREA.currentTime=0;RAREA.volume=1;var p=RAREA.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-setTimeout(function(){try{if(!RAREA){RAREA=new Audio("rare.mp3");RAREA.preload="auto";RAREA.load()}}catch(e){}},3000);
+var RBUF=null,ROFS=0;
+function rareLoad(){if(RBUF||!window.fetch)return;try{var c=window.__sfxctx&&window.__sfxctx();if(!c)return;fetch("rare.mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){var q=c.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej)})}).then(function(b){var d=b.getChannelData(0),k=0;while(k<d.length&&Math.abs(d[k])<.04)k++;ROFS=Math.max(0,k/b.sampleRate-.004);RBUF=b}).catch(function(){})}catch(e){}}
+function rareVoice(){try{if(window.__libWant&&!window.__libWant())return;var cx0=window.__sfxctx&&window.__sfxctx();if(cx0&&RBUF){try{if(cx0.state==="suspended")cx0.resume()}catch(e){}var sn=cx0.createBufferSource(),gn=cx0.createGain();sn.buffer=RBUF;gn.gain.value=1;sn.connect(gn);gn.connect(cx0.destination);sn.start(0,ROFS);return}rareLoad();if(!RAREA){RAREA=new Audio("rare.mp3");RAREA.preload="auto"}RAREA.currentTime=0;RAREA.volume=1;var p=RAREA.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+setTimeout(function(){try{if(!RAREA){RAREA=new Audio("rare.mp3");RAREA.preload="auto";RAREA.load()}}catch(e){}rareLoad()},3000);document.addEventListener("pointerdown",function(){rareLoad()},{once:true,capture:true});
 var BM={ci:-1,cg:-2,on:false,a:0,cx:0,cy:0,x0:0,x1:0,y:0,y2:0,dir:1,ph:0,ax:0};window.__bm=BM;
 function bmDay(){var T=BigInt(0);try{var v=localStorage.getItem("liblp");if(v&&/^\d+$/.test(v))T=BigInt(v)}catch(e){}var P=typeof window.__lpPts==="bigint"?window.__lpPts:BigInt(0),B=null;try{if(window.__libDayBase)B=window.__libDayBase()}catch(e){}if(B===null)B=T;var tt=T+P;return{T:T,P:P,tt:tt,day:tt>B?tt-B:BigInt(0)}}
 function bmHit(px,py){var d=bmDay(),pen=d.day/BigInt(4),T=d.T,P=d.P;if(pen>BigInt(0)){if(P>=pen)P-=pen;else{T=T-(pen-P);if(T<BigInt(0))T=BigInt(0);P=BigInt(0)}window.__lpPts=P;try{localStorage.setItem("liblp",T.toString())}catch(e){}}
@@ -2428,6 +2430,16 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 #uw .sksea.b{animation:seaB 7s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px)),repeating-linear-gradient(transparent 0,#000 10px,transparent 20px);mask-image:linear-gradient(transparent var(--sy,60%),#000 calc(var(--sy,60%) + 70px)),repeating-linear-gradient(transparent 0,#000 10px,transparent 20px);-webkit-mask-composite:source-in;mask-composite:intersect}
 @keyframes seaA{from{transform:translate3d(-5px,0,0) scale(1.012)}to{transform:translate3d(5px,-2px,0) scale(1.012)}}
 @keyframes seaB{from{transform:translate3d(7px,1px,0) scale(1.012)}to{transform:translate3d(-7px,-1px,0) scale(1.012)}}
+.skbar .skr3{display:flex;justify-content:center}
+#skhb{font:inherit;font-size:12px;letter-spacing:.06em;color:#fff;background:rgba(14,24,48,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;cursor:pointer}
+#skhr{margin:2px auto 0;max-width:min(94vw,560px)}
+#skhr .skhs{display:flex;gap:6px;overflow-x:auto;padding:8px 6px;border-radius:14px;background:rgba(14,24,48,.58);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#skhr .skhc{flex:0 0 auto;width:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:12px}
+#skhr .skhc b{font-weight:600;font-size:11.5px;opacity:.9}
+#skhr .skhc i{font-style:normal;font-size:20px;line-height:1.2}
+#skhr .skhc em{font-style:normal;font-size:12px;color:#bfe0ff}
+#skhr .skhc em.hi{color:#7fd0ff;font-weight:700}
+#skhr .skhm{margin:4px 0 0;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 /* 空の場所: 1行目に場所のえらび、2行目に天気と日の出・日の入り */
 .skbar{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:2px 0 12px;font-size:12.5px}
 .skbar .skr1,.skbar .skr2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -2773,7 +2785,7 @@ function pre(u){var im=new Image();im.src=u}
 var NOW=null;
 var veil=document.createElement("div");veil.id="skveil";veil.setAttribute("aria-hidden","true");site.appendChild(veil);
 var nav=document.querySelector("#site header nav"),bar=document.createElement("div");bar.className="skbar";
-bar.innerHTML='<div class="skr1"><label>空の場所 <select id="skcity" aria-label="空を合わせる場所"></select></label></div><div class="skr2"><span id="skwx"></span><span id="skup"></span><span id="skdn"></span></div>';
+bar.innerHTML='<div class="skr1"><label>空の場所 <select id="skcity" aria-label="空を合わせる場所"></select></label></div><div class="skr2"><span id="skwx"></span><span id="skup"></span><span id="skdn"></span></div><div class="skr3"><button type="button" id="skhb" aria-expanded="false" aria-controls="skhr">24時間の天気・降水確率 ▾</button></div><div id="skhr" hidden></div>';
 if(nav&&nav.parentNode)nav.parentNode.insertBefore(bar,nav.nextSibling);
 var sel=bar.querySelector("select");CITIES.forEach(function(c,n){var o=document.createElement("option");o.value=n;o.textContent=c[0];sel.appendChild(o)});sel.value=ci;
 var tx=[].slice.call(document.querySelectorAll("#site header nav a,#profile .eyebrow,#profile h2,#profile .fold-btn,#profile .oshi")).concat([bar]);tx.forEach(function(e){e.classList.add("sk-hero")});
@@ -2863,7 +2875,20 @@ function loadWx(){
   get(base+"&models=jma_seamless").catch(function(){return get(base)}).then(function(cu){var w=mapWx(cu.weather_code,cu.cloud_cover,cu.precipitation,cu.snowfall);window.__wxRaw=c[0]+" code"+cu.weather_code+" cl"+cu.cloud_cover+" pr"+cu.precipitation+" sn"+cu.snowfall+" ⇒"+w;WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx3",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
   .catch(function(){}).then(function(){if(to)clearTimeout(to)});
 }
-sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT=(WXC[ci]&&WXC[ci].w&&Date.now()-WXC[ci].t<6*3600000)?WXC[ci].w:"clear";render();loadWx()});
+sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT=(WXC[ci]&&WXC[ci].w&&Date.now()-WXC[ci].t<6*3600000)?WXC[ci].w:"clear";render();loadWx();hrShow()});
+
+/* 24時間の予報(1時間ごと・降水確率つき) */
+var HRC={},hrBox=document.getElementById("skhr"),hrBtn=document.getElementById("skhb"),hrOpen=false;
+function hrIcon(w,h){return w==="clear"?(h>=18||h<6?"🌙":"☀️"):w==="partly"?(h>=18||h<6?"☁️":"⛅"):w==="cloudy"?"☁️":w==="fog"?"🌫️":w==="rain"?"🌧️":w==="snow"?"❄️":w==="thunder"?"⛈️":"☁️"}
+function hrDraw(c0){var d=HRC[c0];if(!hrBox)return;hrBox.innerHTML="";if(!d){hrBox.innerHTML='<p class="skhm">読み込み中…</p>';return}
+ var wrap=document.createElement("div");wrap.className="skhs";d.forEach(function(x,n){var h=+x.t.slice(11,13),w=mapWx(x.code,50,x.pr,0),p=x.pp,c=document.createElement("div");c.className="skhc";c.innerHTML='<b>'+(n===0?"いま":h+"時")+'</b><i>'+hrIcon(w,h)+'</i><span>'+(x.tp==null?"–":Math.round(x.tp)+"°")+'</span><em class="'+(p!=null&&p>=50?"hi":"")+'">'+(p==null?"–":Math.round(p)+"%")+'</em>';wrap.appendChild(c)});hrBox.appendChild(wrap);
+ var n2=document.createElement("p");n2.className="skhm";n2.textContent=CITIES[c0][0]+" ・ ％は降水確率";hrBox.appendChild(n2)}
+function hrShow(){if(!hrOpen)return;var c0=ci,got=HRC[c0];if(got&&Date.now()-got.t0<1800000){hrDraw(c0);return}hrDraw(got?c0:-1);
+ var c=CITIES[c0],ac=window.AbortController?new AbortController():null,to=ac?setTimeout(function(){ac.abort()},9000):0;
+ fetch("https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+"&hourly=weather_code,temperature_2m,precipitation_probability,precipitation&forecast_hours=24&timezone=Asia%2FTokyo",ac?{signal:ac.signal}:{})
+ .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var H=j&&j.hourly;if(!H||!H.time)throw 0;var a=H.time.map(function(t,n){return{t:t,code:H.weather_code[n],tp:H.temperature_2m[n],pp:H.precipitation_probability?H.precipitation_probability[n]:null,pr:H.precipitation?H.precipitation[n]:0}});a.t0=Date.now();HRC[c0]=a;if(c0===ci&&hrOpen)hrDraw(c0)})
+ .catch(function(){if(c0===ci&&hrOpen&&!HRC[c0]){hrBox.innerHTML='<p class="skhm">予報を取得できませんでした</p>'}}).then(function(){if(to)clearTimeout(to)})}
+if(hrBtn)hrBtn.addEventListener("click",function(){hrOpen=!hrOpen;hrBox.hidden=!hrOpen;hrBtn.setAttribute("aria-expanded",String(hrOpen));hrBtn.textContent=hrOpen?"24時間の天気・降水確率 ▴":"24時間の天気・降水確率 ▾";if(hrOpen)hrShow()});
 geom();render();loadWx();
 /* 現在の絵と隣の絵から読み込み、残りは落ち着いてから */
 (function(){var d0=jst0(),m=(Date.now()-d0)/60000,sc=schedule(sunTimes(d0,ci)),mm=m<sc[0][0]?m+1440:m,j=0;for(;j<sc.length-2&&mm>=sc[j+1][0];j++);

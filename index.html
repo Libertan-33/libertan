@@ -2860,7 +2860,7 @@ function loadWx(){
   var base="https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+"&current=weather_code,cloud_cover,precipitation,snowfall&timezone=Asia%2FTokyo";
   function get(u){return fetch(u,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var cu=j&&j.current;if(!cu||(cu.weather_code==null&&cu.precipitation==null))throw 0;return cu})}
   /* 日本は気象庁のモデルのほうが今の雨に合うので先に試し、だめなら通常のデータを使う */
-  get(base+"&models=jma_seamless").catch(function(){return get(base)}).then(function(cu){var w=mapWx(cu.weather_code,cu.cloud_cover,cu.precipitation,cu.snowfall);WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx3",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
+  get(base+"&models=jma_seamless").catch(function(){return get(base)}).then(function(cu){var w=mapWx(cu.weather_code,cu.cloud_cover,cu.precipitation,cu.snowfall);window.__wxRaw=c[0]+" code"+cu.weather_code+" cl"+cu.cloud_cover+" pr"+cu.precipitation+" sn"+cu.snowfall+" ⇒"+w;WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx3",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
   .catch(function(){}).then(function(){if(to)clearTimeout(to)});
 }
 sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT=(WXC[ci]&&WXC[ci].w&&Date.now()-WXC[ci].t<6*3600000)?WXC[ci].w:"clear";render();loadWx()});
@@ -2935,7 +2935,7 @@ var d=document.createElement("pre");d.style.cssText="position:fixed;left:4px;top
 var n=0,t0=performance.now(),fps=0;function f(t){n++;if(t-t0>1000){fps=n*1000/(t-t0);n=0;t0=t}requestAnimationFrame(f)}requestAnimationFrame(f);
 function sup(c){try{return CSS.supports(c)?"○":"×"}catch(e){return"?"}}
 setInterval(function(){var c=null;try{c=window.__sfxctx&&window.__sfxctx()}catch(e){}var h=document.documentElement.className;
-d.textContent="fps "+fps.toFixed(0)+" / dpr "+devicePixelRatio+"\n"+(navigator.userAgent.match(/(Chrome|Firefox|Version|SamsungBrowser)\/[\d.]+/g)||[]).join(" ")+"\ncores "+navigator.hardwareConcurrency+" mem "+navigator.deviceMemory+"\nlite "+/lite\b/.test(h)+" lite2 "+/lite2/.test(h)+" sea "+document.querySelectorAll(".sksea").length+"\naudioCtx "+(c?c.state:"none")+" snd "+(window.__libWant?window.__libWant():"-")+"\ninset"+sup("inset:0")+" aspect"+sup("aspect-ratio:1/1")+" mask"+sup("mask-image:linear-gradient(red,blue)")+" blend"+sup("mix-blend-mode:color")+" cq"+sup("container-type:inline-size")}, 700)})();
+d.textContent="wx "+(window.__wxRaw||"-")+"\nfps "+fps.toFixed(0)+" / dpr "+devicePixelRatio+"\n"+(navigator.userAgent.match(/(Chrome|Firefox|Version|SamsungBrowser)\/[\d.]+/g)||[]).join(" ")+"\ncores "+navigator.hardwareConcurrency+" mem "+navigator.deviceMemory+"\nlite "+/lite\b/.test(h)+" lite2 "+/lite2/.test(h)+" sea "+document.querySelectorAll(".sksea").length+"\naudioCtx "+(c?c.state:"none")+" snd "+(window.__libWant?window.__libWant():"-")+"\ninset"+sup("inset:0")+" aspect"+sup("aspect-ratio:1/1")+" mask"+sup("mask-image:linear-gradient(red,blue)")+" blend"+sup("mix-blend-mode:color")+" cq"+sup("container-type:inline-size")}, 700)})();
 </script>
 <script>
 (function(){

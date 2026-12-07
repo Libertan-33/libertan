@@ -2378,6 +2378,14 @@ im.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.pre
 #uw .skpan i,#uw .skhz,#uw .skfl{inset:0}
 #uw .skpan i{background-size:cover;background-position:center;opacity:0}
 #uw .skpan.skfade i{transition:opacity 18s linear}
+#uw .skfall{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 2.2s ease}
+#uw[data-fall="r"] .fr,#uw[data-fall="s"] .fs{opacity:1}
+#uw .skfall b{position:absolute;top:0;display:block;will-change:transform}
+#uw .fr b{width:1.5px;border-radius:2px;background:linear-gradient(rgba(215,232,255,0),rgba(215,232,255,.85));transform:translate3d(0,-110px,0) rotate(12deg);animation:skRain linear infinite}
+#uw .fs b{border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);transform:translate3d(0,-20px,0);animation:skSnow linear infinite}
+@keyframes skRain{from{transform:translate3d(0,-110px,0) rotate(12deg)}to{transform:translate3d(-70px,110vh,0) rotate(12deg)}}
+@keyframes skSnow{0%{transform:translate3d(0,-20px,0)}50%{transform:translate3d(var(--sw),55vh,0)}100%{transform:translate3d(calc(var(--sw)*-.6),110vh,0)}}
+html.lite2 #uw .skfall{display:none!important}
 #uw .sktn{mix-blend-mode:color;opacity:0}
 #uw .sktn,#uw .skwx{position:absolute;display:block;inset:0}
 #uw .skwx{opacity:0}
@@ -2735,8 +2743,11 @@ var h='<div class="skpan skfade-off">';
 for(i=0;i<10;i++)h+='<i class="skt" style="background-image:url(sky/t'+i+'.webp)"></i>';
 h+='<i class="skwx" data-w="cloudy" style="background-image:url(sky/w-cloudy.webp)"></i><i class="skwx" data-w="rain" style="background-image:url(sky/w-rain.webp)"></i><i class="skwx" data-w="snow" style="background-image:url(sky/w-snow.webp)"></i><div class="sktn" style="position:absolute;inset:0">';
 for(i=0;i<10;i++)h+='<i class="skt" style="background-image:url(sky/t'+i+'.webp)"></i>';
-h+='</div></div><i class="skscr"></i><i class="sksun"></i><i class="skmn"></i><i class="skhz"></i><i class="skfl"></i>';
+h+='</div></div><i class="skfall fr"></i><i class="skfall fs"></i><i class="skscr"></i><i class="sksun"></i><i class="skmn"></i><i class="skhz"></i><i class="skfl"></i>';
 uw.innerHTML=h;
+(function(){var calm=false;try{calm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(calm)return;var lo=(navigator.hardwareConcurrency||8)<=4,nr=lo?22:38,ns=lo?18:30,r=uw.querySelector(".fr"),sn=uw.querySelector(".fs"),a="",q;function R(x,y){return x+Math.random()*(y-x)}
+for(q=0;q<nr;q++)a+='<b style="left:'+R(-5,105).toFixed(1)+'%;height:'+R(46,96).toFixed(0)+'px;animation-duration:'+R(.75,1.35).toFixed(2)+'s;animation-delay:-'+R(0,1.4).toFixed(2)+'s;opacity:'+R(.35,.8).toFixed(2)+'"></b>';r.innerHTML=a;a="";
+for(q=0;q<ns;q++){var z=R(3,7).toFixed(1);a+='<b style="left:'+R(-3,103).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;--sw:'+R(-60,60).toFixed(0)+'px;animation-duration:'+R(9,17).toFixed(1)+'s;animation-delay:-'+R(0,16).toFixed(1)+'s;opacity:'+R(.5,.95).toFixed(2)+'"></b>'}sn.innerHTML=a})();
 var pan=uw.querySelector(".skpan"),tl=[].slice.call(pan.querySelectorAll(":scope > i.skt")),tt=[].slice.call(pan.querySelectorAll(".sktn > i.skt")),wl={};
 [].forEach.call(pan.querySelectorAll("i.skwx"),function(e){wl[e.dataset.w]=e});
 /* 海の部分だけゆらゆら: 同じ絵を2枚重ね、水平線より下だけを、帯ごとに左右へ互い違いにゆっくり動かす(GPUだけで動くので軽い) */
@@ -2792,7 +2803,7 @@ function render(){
   for(k=0;k<10;k++){var o=k===A?1:0;if(k===B)o=A===B?1:wB;tl[k].style.opacity=o;tt[k].style.opacity=o}
   var day=sm((el+6)/14),bri=(.22+.78*day)*w.b,sat=.55+.45*day;
   var wa=w.a;for(var n in wl){wl[n].style.opacity=n===w.img?wa:0;wl[n].style.filter="brightness("+bri.toFixed(3)+") saturate("+sat.toFixed(3)+")"}
-  tint.style.opacity=(wa*.78).toFixed(3);
+  tint.style.opacity=(wa*.78).toFixed(3);uw.setAttribute("data-fall",w.img==="rain"?"r":w.img==="snow"?"s":"");
   cur={A:A,B:B,w:A===B?0:wB,wi:w.img,wa:wa,wb:bri};
   /* 太陽と月 */
   var hy=G.oy+.565*G.dh,fr=(st.up!==null&&st.dn!==null)?Math.max(0,Math.min(1,(m-st.up)/(st.dn-st.up))):.5;
@@ -2839,15 +2850,18 @@ var fT=0;function flashLater(){if(fT||calm)return;fT=setTimeout(function(){fT=0;
 /* 霧が晴れる最中は毎フレーム描く */
 var raf=0;function spin(){if(raf)return;raf=requestAnimationFrame(function run(){raf=0;if(document.hidden||site.hidden)return;render();if(introT0!==null&&performance.now()-introT0<5400)spin()})}
 /* 天気 */
+var WXC={};try{WXC=JSON.parse(localStorage.getItem("libsky-wx2")||"{}")||{}}catch(e){WXC={}}
 function loadWx(){
-  var c=CITIES[ci],key="libsky-wx";
-  try{var j=JSON.parse(localStorage.getItem(key)||"null");if(j&&j.c===ci&&Date.now()-j.t<900000){wxT=j.w;render();return}}catch(e){}
+  var c0=ci,c=CITIES[c0],cw=WXC[c0];
+  /* 前に見た天気を先に出す(切り替えて戻っても、雨が消えない) */
+  if(cw&&cw.w&&Date.now()-cw.t<6*3600000){wxT=cw.w;render()}
+  if(cw&&Date.now()-cw.t<600000)return;
   var ac=window.AbortController?new AbortController():null,to=ac?setTimeout(function(){ac.abort()},8000):0;
   fetch("https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+"&current=weather_code,cloud_cover&timezone=Asia%2FTokyo",ac?{signal:ac.signal}:{})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var cu=j&&j.current;if(!cu)throw 0;wxT=mapWx(cu.weather_code,cu.cloud_cover);try{localStorage.setItem(key,JSON.stringify({c:ci,t:Date.now(),w:wxT}))}catch(e){}render()})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var cu=j&&j.current;if(!cu)throw 0;var w=mapWx(cu.weather_code,cu.cloud_cover);WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx2",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
   .catch(function(){}).then(function(){if(to)clearTimeout(to)});
 }
-sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT="clear";render();loadWx()});
+sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT=(WXC[ci]&&WXC[ci].w&&Date.now()-WXC[ci].t<6*3600000)?WXC[ci].w:"clear";render();loadWx()});
 geom();render();loadWx();
 /* 現在の絵と隣の絵から読み込み、残りは落ち着いてから */
 (function(){var d0=jst0(),m=(Date.now()-d0)/60000,sc=schedule(sunTimes(d0,ci)),mm=m<sc[0][0]?m+1440:m,j=0;for(;j<sc.length-2&&mm>=sc[j+1][0];j++);
@@ -2856,7 +2870,7 @@ var rest=[];for(var q=0;q<10;q++)rest.push("sky/t"+q+".webp");rest.push("sky/w-c
 (window.requestIdleCallback||function(f){setTimeout(f,1500)})(function(){rest.forEach(pre)})})();
 setTimeout(function(){if(!calm)pan.className="skpan skfade";mirror()},300);
 setInterval(function(){if(!document.hidden&&!DBG)render()},20000);
-setInterval(function(){if(!document.hidden)loadWx()},1200000);
+setInterval(function(){if(!document.hidden)loadWx()},600000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){render()}});
 new MutationObserver(function(){if(!site.hidden){geom();vt=0;render()}}).observe(site,{attributes:true,attributeFilter:["hidden"]});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){vt=0;render()});

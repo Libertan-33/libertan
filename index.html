@@ -1938,7 +1938,8 @@ function showTotal(){if(document.getElementById("lbn"))return;var T=getTot(),o=d
  function close(){o.classList.remove("on");setTimeout(function(){o.remove()},400)}
  o.addEventListener("click",function(e){if(e.target.closest(".lx")||e.target===o)close()});
  requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on")})})}
-var ptb=document.createElement("button");ptb.id="ptb";ptb.type="button";ptb.textContent="🏆 現在の総得点";ptb.addEventListener("click",showTotal);document.body.appendChild(ptb);
+var ptb=document.createElement("button");ptb.id="ptb";ptb.type="button";ptb.textContent="🏆 現在の総得点";ptb.addEventListener("click",showTotal);document.body.appendChild(ptb);window.__ptsReport=function(){ptsReport()};
+window.__hasPts=function(){return typeof window.__lpPts==="bigint"&&window.__lpPts>BigInt(0)};
 function hasPts(){return typeof window.__lpPts==="bigint"&&window.__lpPts>BigInt(0)}
 function ptsReport(){if(!hasPts())return;var P=window.__lpPts;window.__lpPts=BigInt(0);var TOT=getTot()+P;setTot(TOT);
  var q=QUIPS[Math.floor(Math.random()*QUIPS.length)],o=document.createElement("div");o.id="lbn";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","今回のポイント");
@@ -1964,7 +1965,7 @@ function run(){
  h+='</div><p class="lm">'+(n>=5&&fresh?"5日目 コンプリート！":(fresh?n+"日目ゲット！":"本日のスタンプをGET！"))+'</p><button type="button" class="lx">とじる</button><p class="ln">※5個貯まっても何も起きない可能性が高いです…(`L_` )ｸｸｸ</p></div>';
  o.innerHTML=h;document.body.appendChild(o);
  var slot=o.querySelectorAll(".ls")[n-1],lc=o.querySelector(".lc"),ang=(((n*37)%17)-8);
- function close(){clearTimeout(tmr);o.classList.remove("on");setTimeout(function(){o.remove();if(hasPts())setTimeout(ptsReport,250)},400)}
+ function close(){clearTimeout(tmr);o.classList.remove("on");setTimeout(function(){o.remove();if(hasPts()&&!(window.__yPending&&window.__yPending()))setTimeout(ptsReport,250)},400)}
  o.addEventListener("click",function(e){if(e.target.closest(".lx"))close()});
  function land(){slot.classList.add("d","nw");slot.innerHTML='<img alt="" src="'+src+'" decoding="async">';lc.classList.add("ok");lc.classList.remove("sk");void lc.offsetWidth;lc.classList.add("sk");if(o.parentNode){thud();setTimeout(function(){window.__cheer&&window.__cheer()},180);if(n>=5&&fresh)setTimeout(function(){window.__goldSwarm&&window.__goldSwarm()},1100)}try{if(navigator.vibrate)navigator.vibrate([30,30,20])}catch(e){}}
  function fly(){var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(calm||!o.parentNode||!o.animate){land();return}
@@ -2678,10 +2679,11 @@ function conf(){var h="",q,cl=["#ffd84a","#ff7ab0","#6fd6ff","#9be26b","#fff"];f
 function step(n){if(n===3){li[2].classList.add("show");tone(523,.5);tone(659,.5,.08)}else if(n===2){li[1].classList.add("show");tone(659,.6);tone(784,.6,.08)}else if(n===1){o.classList.add("flash");li[0].classList.add("show");tone(523,.9,.1);tone(659,.9,.1);tone(784,.9,.1);tone(1047,1.1,.12);conf()}else if(n===0){o.classList.add("fin")}}
 function all_(){if(done)return;done=true;tm.forEach(clearTimeout);[].forEach.call(li,function(e){e.classList.add("show","q")});o.classList.add("fin")}
 tm.push(setTimeout(function(){step(3)},900));tm.push(setTimeout(function(){step(2)},2700));tm.push(setTimeout(function(){step(1)},5000));tm.push(setTimeout(function(){step(0)},7400));
-function close(){tm.forEach(clearTimeout);o.classList.remove("on");setTimeout(function(){o.remove()},350)}
+function close(){tm.forEach(clearTimeout);o.classList.remove("on");setTimeout(function(){o.remove();if(window.__ptsReport&&window.__hasPts&&window.__hasPts())setTimeout(window.__ptsReport,250)},350)}
 o.addEventListener("click",function(e){if(e.target.closest(".yx")){close();return}if(!o.classList.contains("fin"))all_()});
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on")})});
 lss("lib_yshown",y.k)}
+window.__yPending=function(){try{var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;return!!(y&&y.k===yk&&lsg("lib_yshown")!==y.k&&/^\d+$/.test(y.s)&&BigInt(y.s)>0n)}catch(e){return false}};
 (function(){var tries=0,vis=0,lastB=0;function go(){var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;if(!y||y.k!==yk||lsg("lib_yshown")===y.k||!/^\d+$/.test(y.s)||BigInt(y.s)<=0n)return;
 var now=Date.now(),site=document.getElementById("site");
 if(document.getElementById("lbn")||document.getElementById("rkv"))lastB=now;

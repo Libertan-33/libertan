@@ -2735,7 +2735,7 @@ for(var m=1;m<=1440;m++){var e=elevation(d0+m*60000,c[1],c[2]);if(pv<-.833&&e>=-
 /* 絵の切り替え時刻: 日の出・日の入りに合わせる。0=夜明け 1=日の出 2=朝 3=昼 4=午後 5=夕焼け 6=夕暮れ 7=夜 8=深夜 9=明け方前 */
 function schedule(st){var U=st.up,S=st.dn,N=(U+S)/2,deep=(S+105+U-60+1440)/2;
 return [[U-60,9],[U-25,0],[U+12,1],[U+(N-U)*.55,2],[N,3],[N+(S-N)*.55,4],[S-18,5],[S+32,6],[S+105,7],[deep,8],[U-60+1440,9]]}
-function mapWx(code,cover){var t="clear";if(code===2)t="partly";else if(code===3)t="cloudy";else if(code===45||code===48)t="fog";else if(code>=95)t="thunder";else if((code>=71&&code<=77)||code===85||code===86)t="snow";else if((code>=51&&code<=67)||(code>=80&&code<=82))t="rain";else if(cover>=50)t="partly";return t}
+function mapWx(code,cover,pr,sn){var t="clear";if(sn>0)return"snow";if(pr>=0.1&&!(code>=95))return(code>=71&&code<=77)?"snow":"rain";if(code===2)t="partly";else if(code===3)t="cloudy";else if(code===45||code===48)t="fog";else if(code>=95)t="thunder";else if((code>=71&&code<=77)||code===85||code===86)t="snow";else if((code>=51&&code<=67)||(code>=80&&code<=82))t="rain";else if(cover>=50)t="partly";return t}
 var ci=2;try{var sv=parseInt(localStorage.getItem("libsky-city"),10);if(sv>=0&&sv<CITIES.length)ci=sv}catch(e){}
 var wxT="clear",DBG=null,i,k;
 /* 部品 */
@@ -2850,15 +2850,17 @@ var fT=0;function flashLater(){if(fT||calm)return;fT=setTimeout(function(){fT=0;
 /* 霧が晴れる最中は毎フレーム描く */
 var raf=0;function spin(){if(raf)return;raf=requestAnimationFrame(function run(){raf=0;if(document.hidden||site.hidden)return;render();if(introT0!==null&&performance.now()-introT0<5400)spin()})}
 /* 天気 */
-var WXC={};try{WXC=JSON.parse(localStorage.getItem("libsky-wx2")||"{}")||{}}catch(e){WXC={}}
+var WXC={};try{WXC=JSON.parse(localStorage.getItem("libsky-wx3")||"{}")||{}}catch(e){WXC={}}
 function loadWx(){
   var c0=ci,c=CITIES[c0],cw=WXC[c0];
   /* 前に見た天気を先に出す(切り替えて戻っても、雨が消えない) */
   if(cw&&cw.w&&Date.now()-cw.t<6*3600000){wxT=cw.w;render()}
   if(cw&&Date.now()-cw.t<600000)return;
   var ac=window.AbortController?new AbortController():null,to=ac?setTimeout(function(){ac.abort()},8000):0;
-  fetch("https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+"&current=weather_code,cloud_cover&timezone=Asia%2FTokyo",ac?{signal:ac.signal}:{})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var cu=j&&j.current;if(!cu)throw 0;var w=mapWx(cu.weather_code,cu.cloud_cover);WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx2",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
+  var base="https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+"&current=weather_code,cloud_cover,precipitation,snowfall&timezone=Asia%2FTokyo";
+  function get(u){return fetch(u,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var cu=j&&j.current;if(!cu||(cu.weather_code==null&&cu.precipitation==null))throw 0;return cu})}
+  /* 日本は気象庁のモデルのほうが今の雨に合うので先に試し、だめなら通常のデータを使う */
+  get(base+"&models=jma_seamless").catch(function(){return get(base)}).then(function(cu){var w=mapWx(cu.weather_code,cu.cloud_cover,cu.precipitation,cu.snowfall);WXC[c0]={t:Date.now(),w:w};try{localStorage.setItem("libsky-wx3",JSON.stringify(WXC))}catch(e){}if(c0===ci){wxT=w;render()}})
   .catch(function(){}).then(function(){if(to)clearTimeout(to)});
 }
 sel.addEventListener("change",function(){ci=+sel.value;try{localStorage.setItem("libsky-city",String(ci))}catch(e){}wxT=(WXC[ci]&&WXC[ci].w&&Date.now()-WXC[ci].t<6*3600000)?WXC[ci].w:"clear";render();loadWx()});

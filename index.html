@@ -1961,6 +1961,7 @@ function run(){
  if(fresh){st.n=st.n>=5?1:st.n+1;st.d=td}
  if(st.n<1)st.n=1;
  try{localStorage.setItem("libstamp",JSON.stringify(st))}catch(e){}
+ if(!fresh){if(hasPts()&&!(window.__yPending&&window.__yPending()))setTimeout(ptsReport,250);return}
  var src=window.__chsrc||"",n=st.n,o=document.createElement("div");o.id="lbn";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","ログインボーナス");
  var h='<div class="lc"><i class="sp" style="left:12px;top:10px"></i><i class="sp" style="right:14px;top:18px;animation-delay:.5s"></i><i class="sp" style="left:22px;bottom:16px;animation-delay:1s"></i><i class="sp" style="right:10px;bottom:44px;animation-delay:.25s"></i><p class="lt">✨毎日開いて✨</p><p class="lh">ログインボーナス</p><div class="lg">';
  for(var i=1;i<=5;i++){var done=i<=n,nw=i===n,r=(((i*37)%17)-8);h+='<div class="ls'+(done&&!nw?" d":"")+'" style="--r:'+r+'deg">'+(done&&!nw?'<img alt="" src="'+src+'" decoding="async">':(nw?i:i))+'</div>'}

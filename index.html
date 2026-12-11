@@ -2966,7 +2966,7 @@ d.textContent="wx "+(window.__wxRaw||"-")+"\nfps "+fps.toFixed(0)+" / dpr "+devi
 <script>
 (function(){
 /* 口コミ掲示板。設定が入るまで非表示。FORM=Googleフォームの送信先(formResponse)、ENT=各質問のentry番号、CSV=公開用シートのCSV */
-var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,age,sex,what,msg}] */
+var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[{"nick": "yamato", "age": "40代", "sex": "男性", "what": "結果を出さないお悩み相談", "msg": "進むべき道が見えない私に道標を見出してくれたのが”りばたん”でした\n上手く言語化出来ずにいる私の一言一言を的確に拾い上げてくれます\nそこから導き出されたりばたん視点からのアドバイスがまた私の心にビビるくらいに響きこれから進むべき道へと明かりを灯してくれました"}]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,age,sex,what,msg}] */
 var sec=document.getElementById("kuchikomi");if(!sec||!KC.FORM)return;sec.hidden=false;
 var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ"};
 function openM(){f.hidden=false;dn.hidden=true;er.hidden=true;m.hidden=false;document.body.style.overflow="hidden"}

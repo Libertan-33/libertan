@@ -2508,7 +2508,7 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 @keyframes kcHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.16,.94)}65%{transform:translateY(0) scale(1.18,.9)}100%{transform:translateY(0) scale(1.12)}}
 @keyframes kcPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#kuchikomi .kc-p img,#kuchikomi .kc-p.on img,#kuchikomi .kc-bub{animation:none}}
-#kcm .kc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:196px;overflow-y:auto;padding:6px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+#kcm .kc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:236px;overflow-y:auto;padding:6px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
 #kcm .kc-pick button{display:flex;align-items:flex-end;justify-content:center;height:64px;padding:3px;border-radius:10px;border:2px solid transparent;background:none;cursor:pointer}
 #kcm .kc-pick button img{max-height:100%;max-width:100%;object-fit:contain}
 #kcm .kc-pick button.on{border-color:#8c1c3a;background:rgba(140,28,58,.09)}
@@ -2995,9 +2995,9 @@ d.textContent="wx "+(window.__wxRaw||"-")+"\nfps "+fps.toFixed(0)+" / dpr "+devi
 <script>
 (function(){
 /* 口コミ掲示板。設定が入るまで非表示。FORM=Googleフォームの送信先(formResponse)、ENT=各質問のentry番号、CSV=公開用シートのCSV */
-var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[{"nick": "yamato", "c": 6, "age": "40代", "sex": "男性", "what": "結果を出さないお悩み相談", "msg": "進むべき道が見えない私に道標を見出してくれたのが”りばたん”でした\n上手く言語化出来ずにいる私の一言一言を的確に拾い上げてくれます\nそこから導き出されたりばたん視点からのアドバイスがまた私の心にビビるくらいに響きこれから進むべき道へと明かりを灯してくれました"}]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,c(1〜29),age,sex,what,msg}] */
+var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[{"nick": "yamato", "c": 6, "age": "40代", "sex": "男性", "what": "結果を出さないお悩み相談", "msg": "進むべき道が見えない私に道標を見出してくれたのが”りばたん”でした\n上手く言語化出来ずにいる私の一言一言を的確に拾い上げてくれます\nそこから導き出されたりばたん視点からのアドバイスがまた私の心にビビるくらいに響きこれから進むべき道へと明かりを灯してくれました"}]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,c(1〜59),age,sex,what,msg}] */
 var sec=document.getElementById("kuchikomi");if(!sec||!KC.FORM)return;sec.hidden=false;
-var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*29)};
+var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*59)};
 function openM(){f.hidden=false;dn.hidden=true;er.hidden=true;m.hidden=false;document.body.style.overflow="hidden"}
 function closeM(){m.hidden=true;document.body.style.overflow=""}
 document.getElementById("kcOpen").addEventListener("click",openM);
@@ -3009,7 +3009,7 @@ function buildRad(){var box=document.getElementById("kcWhat"),names=[].map.call(
 document.getElementById("kcWhat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on");x.setAttribute("aria-checked","false")});b.classList.add("on");b.setAttribute("aria-checked","true");val.what=b.textContent});
 buildRad();
 var pk=document.getElementById("kcPick");function cimg(n){return "chars/c"+(n<10?"0":"")+n+".webp"}
-function buildPick(){pk.innerHTML="";for(var n=1;n<=29;n++){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",n===val.c?"true":"false");b.dataset.n=n;b.className=n===val.c?"on":"";var im=document.createElement("img");im.alt="";im.loading="lazy";im.src=cimg(n);b.appendChild(im);pk.appendChild(b)}}
+function buildPick(){pk.innerHTML="";for(var n=1;n<=59;n++){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",n===val.c?"true":"false");b.dataset.n=n;b.className=n===val.c?"on":"";var im=document.createElement("img");im.alt="";im.loading="lazy";im.src=cimg(n);b.appendChild(im);pk.appendChild(b)}}
 pk.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;val.c=+b.dataset.n;[].forEach.call(pk.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false")})});
 buildPick();
 msg.addEventListener("input",function(){cnt.textContent=msg.value.length});
@@ -3025,13 +3025,13 @@ if(Date.now()-last<60000)return fail("続けての投稿は、少し時間をあ
 var fd=new FormData(),E=KC.ENT;fd.append(E.nick,(document.getElementById("kcNick").value.trim()||"匿名さん")+"【c"+(val.c<10?"0":"")+val.c+"】");fd.append(E.age,val.age);fd.append(E.sex,val.sex);fd.append(E.what,what);fd.append(E.msg,text);
 var go=document.getElementById("kcGo");go.disabled=true;go.textContent="送信中…";
 fetch(KC.FORM,{method:"POST",mode:"no-cors",body:fd}).then(function(){try{localStorage.setItem("kc_last",String(Date.now()));localStorage.setItem("kc_n_"+new Date().toDateString(),String(n+1))}catch(x){}
-f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";buildRad();val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*29)};buildPick();[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
+f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";buildRad();val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*59)};buildPick();[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
 .catch(function(){fail("送信できませんでした。通信を確認してもう一度お試しください")}).then(function(){go.disabled=false;go.textContent="この内容で送る"})});
 /* 公開された口コミ(シートの「公開」列に○がある行だけ) */
 function csv(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}else if(ch==="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!=="\r")c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
 var stage=document.getElementById("kcStage"),track=document.getElementById("kcTrack"),bub=document.getElementById("kcBub"),tip=document.getElementById("kcTip"),em=document.getElementById("kcEmpty"),rows=[],cur=-1;
 function hs(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
-function norm(o){var nk=(o.nick||"").trim(),c=+o.c||0,mm=/【c(\d{1,2})】\s*$/.exec(nk);if(mm){nk=nk.replace(mm[0],"").trim();if(!c)c=+mm[1]}nk=nk||"匿名さん";if(c<1||c>29)c=1+hs(nk+(o.msg||""))%29;return{nick:nk,age:o.age,sex:o.sex,what:o.what,msg:o.msg,c:c}}
+function norm(o){var nk=(o.nick||"").trim(),c=+o.c||0,mm=/【c(\d{1,2})】\s*$/.exec(nk);if(mm){nk=nk.replace(mm[0],"").trim();if(!c)c=+mm[1]}nk=nk||"匿名さん";if(c<1||c>59)c=1+hs(nk+(o.msg||""))%59;return{nick:nk,age:o.age,sex:o.sex,what:o.what,msg:o.msg,c:c}}
 function tail(){var b=track.children[cur];if(!b)return;var sr=stage.getBoundingClientRect(),br=b.getBoundingClientRect(),x=br.left+br.width/2-sr.left;x=Math.max(30,Math.min(sr.width-30,x));bub.style.setProperty("--tx",x.toFixed(0)+"px")}
 function pick(i,fromUser){cur=i;[].forEach.call(track.children,function(x,k){var on=k===i;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false")});var o=rows[i],meta=[o.age,o.sex].filter(function(x){return x&&x!=="ひみつ"}).join("・");
 bub.innerHTML="";var p=document.createElement("p");p.className="kc-bm";var nb=document.createElement("b");nb.textContent=o.nick;p.appendChild(nb);if(meta)p.appendChild(document.createTextNode("　"+meta));bub.appendChild(p);

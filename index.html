@@ -1114,7 +1114,7 @@ p,li,dd{text-wrap:pretty}
 <p class="eyebrow">VOICE BOARD</p>
 <h2>みんなの口コミ</h2>
 <p class="lead">使ってみた感想を、ひとこと残せます<br>ニックネーム・匿名OK／1分で書けます</p>
-<div class="kc-list" id="kcList" aria-live="polite"></div>
+<div class="kc-stage" id="kcStage" hidden><p class="kc-tip" id="kcTip">キャラをタップすると、口コミが出ます</p><div class="kc-track" id="kcTrack" role="listbox" aria-label="口コミのキャラクター"></div><div class="kc-bub" id="kcBub" aria-live="polite"></div></div>
 <p class="kc-empty" id="kcEmpty" hidden>まだ口コミはありません<br>最初のひとりになりませんか？</p>
 <p class="kc-hand">皆さんの口コミのおかげで<br>レンタルりばたんの気軽さを<br>伝えられます<br><span>あとはりばがとても励まされます</span></p>
 <button class="btn kc-write" type="button" id="kcOpen">✎ 口コミを書く</button>
@@ -1138,6 +1138,7 @@ p,li,dd{text-wrap:pretty}
 <div id="kcm" hidden role="dialog" aria-modal="true" aria-label="口コミを書く"><div class="kc-bg" data-x="1"></div><form class="kc-card" id="kcForm" novalidate>
 <button type="button" class="kc-x" data-x="1" aria-label="閉じる">×</button>
 <p class="kc-t">口コミを書く</p><p class="kc-s">できるところだけでOK。<b>＊</b>だけは書いてね</p>
+<div class="kc-f"><span class="kc-l">あなたのキャラクターを選んでね</span><div class="kc-pick" id="kcPick" role="radiogroup" aria-label="キャラクター"></div></div>
 <div class="kc-f"><label for="kcNick">ニックネーム</label><input id="kcNick" maxlength="20" autocomplete="off" placeholder="空欄なら「匿名さん」になります"></div>
 <div class="kc-f"><span class="kc-l">年代</span><div class="kc-ch" data-k="age"><button type="button">10代</button><button type="button">20代</button><button type="button">30代</button><button type="button">40代</button><button type="button">50代</button><button type="button">60代以上</button><button type="button" class="on">ひみつ</button></div></div>
 <div class="kc-f"><span class="kc-l">性別</span><div class="kc-ch" data-k="sex"><button type="button">女性</button><button type="button">男性</button><button type="button" class="on">ひみつ</button></div></div>
@@ -2475,14 +2476,42 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 .qlink{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.9;letter-spacing:.04em;color:var(--sub);text-wrap:balance}
 .qlink a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .qlink.sm{margin-top:14px;font-size:11.5px;opacity:.85}
-#kuchikomi .kc-list{display:grid;gap:12px;margin:22px auto 0;max-width:640px;text-align:left}
-#kuchikomi .kc-c{position:relative;background:#fffdf4 repeating-linear-gradient(transparent 0,transparent 31px,rgba(120,150,190,.28) 31px,rgba(120,150,190,.28) 32px);border:1px solid rgba(0,0,0,.12);border-radius:4px 14px 6px 12px;padding:6px 16px 6px 22px;box-shadow:0 2px 6px rgba(60,40,10,.12);font-family:"Zen Kurenaido","Yomogi",sans-serif;color:#33302a}
-#kuchikomi .kc-c::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(210,90,90,.35)}
-#kuchikomi .kc-c:nth-child(even){transform:rotate(.5deg)}#kuchikomi .kc-c:nth-child(odd){transform:rotate(-.4deg)}
-#kuchikomi .kc-m{font-size:13px;color:#6b6558;margin:0;line-height:32px;letter-spacing:.04em}
-#kuchikomi .kc-m b{color:#33302a;font-size:17px}
-#kuchikomi .kc-w{font-size:13px;margin:0;line-height:32px;color:#6b6558}
-#kuchikomi .kc-b{margin:0;font-size:17px;line-height:32px;white-space:pre-wrap;word-break:break-word}
+
+
+
+
+
+
+
+
+#kuchikomi .kc-stage{position:relative;margin:22px auto 0;max-width:680px}
+#kuchikomi .kc-tip{margin:0 0 6px;text-align:center;font-size:12.5px;letter-spacing:.08em;color:var(--sub)}
+#kuchikomi .kc-track{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 2px 6px;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+#kuchikomi .kc-track::-webkit-scrollbar{display:none}
+#kuchikomi .kc-track::before,#kuchikomi .kc-track::after{content:"";margin:auto}
+#kuchikomi .kc-p{position:relative;flex:0 0 92px;scroll-snap-align:center;background:none;border:0;padding:0 0 2px;font:inherit;color:var(--ink);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+#kuchikomi .kc-p img{display:block;margin:0 auto;height:104px;width:auto;max-width:92px;object-fit:contain;transform-origin:50% 100%;animation:kcBob 3.4s ease-in-out var(--d,0s) infinite;filter:drop-shadow(0 3px 3px rgba(40,30,10,.22))}
+#kuchikomi .kc-p span{display:block;margin-top:2px;font-size:11px;line-height:1.3;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+#kuchikomi .kc-p.on img{animation:kcHop .55s cubic-bezier(.3,.9,.4,1) 1,kcBob 3.4s ease-in-out .55s infinite;transform:scale(1.12)}
+#kuchikomi .kc-p.on span{color:#7a1f36;font-weight:700}
+#kuchikomi .kc-p::before{content:"";position:absolute;left:50%;bottom:20px;width:54px;height:9px;margin-left:-27px;border-radius:50%;background:rgba(60,40,20,.18);opacity:0;transition:opacity .25s}
+#kuchikomi .kc-p.on::before{opacity:1}
+#kuchikomi .kc-bub{position:relative;box-sizing:border-box;margin:16px 0 0;padding:16px 18px 18px;background:#fffdf8;border:2.5px solid #3a2f26;border-radius:24px;text-align:left;box-shadow:0 4px 0 rgba(58,47,38,.18);animation:kcPop .35s cubic-bezier(.2,.9,.3,1.2)}
+#kuchikomi .kc-bub::before,#kuchikomi .kc-bub::after{content:"";position:absolute;left:var(--tx,50%);margin-left:-11px;border:11px solid transparent;border-top:0}
+#kuchikomi .kc-bub::before{top:-13px;border-bottom:13px solid #3a2f26}
+#kuchikomi .kc-bub::after{top:-8px;border-bottom:12px solid #fffdf8}
+#kuchikomi .kc-bm{margin:0;font-size:13px;color:#6b6558;letter-spacing:.04em}
+#kuchikomi .kc-bm b{font-size:16px;color:#33302a}
+#kuchikomi .kc-bw{display:inline-block;margin:6px 0 0;padding:2px 10px;border-radius:999px;background:rgba(122,31,54,.1);color:#7a1f36;font-size:12px;letter-spacing:.04em}
+#kuchikomi .kc-bt{margin:10px 0 0;font-family:"Zen Kurenaido","Yomogi",sans-serif;font-size:17px;line-height:1.95;color:#3a2f26;white-space:pre-wrap;word-break:break-word}
+@keyframes kcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes kcHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.16,.94)}65%{transform:translateY(0) scale(1.18,.9)}100%{transform:translateY(0) scale(1.12)}}
+@keyframes kcPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#kuchikomi .kc-p img,#kuchikomi .kc-p.on img,#kuchikomi .kc-bub{animation:none}}
+#kcm .kc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:196px;overflow-y:auto;padding:6px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+#kcm .kc-pick button{display:flex;align-items:flex-end;justify-content:center;height:64px;padding:3px;border-radius:10px;border:2px solid transparent;background:none;cursor:pointer}
+#kcm .kc-pick button img{max-height:100%;max-width:100%;object-fit:contain}
+#kcm .kc-pick button.on{border-color:#8c1c3a;background:rgba(140,28,58,.09)}
 #kuchikomi .kc-empty{margin:22px 0 0;color:var(--sub);line-height:1.9;text-wrap:balance}
 #kuchikomi .kc-hand{margin:26px 0 0;text-align:center;font-family:"Zen Kurenaido","Yomogi",sans-serif;font-size:18px;line-height:1.9;color:#4a3f33;letter-spacing:.06em;transform:rotate(-1.2deg)}
 #kuchikomi .kc-hand span{display:block;margin-top:.5em;font-size:17px;color:#7a1f36}
@@ -2491,7 +2520,7 @@ nav a.pill.sk-lt{background:#F4F1EB;color:#14172f!important;text-shadow:none}
 @keyframes kcSh{0%,55%{left:-60%}100%{left:130%}}
 #kuchikomi .kc-write:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(40,0,10,.55),0 2px 6px rgba(90,10,30,.4)}
 #kuchikomi .kc-note{margin:10px 0 0;font-size:11.5px;color:var(--sub);text-align:center}
-#kuchikomi .kc-more{display:block;margin:14px auto 0;font:inherit;font-size:13px;background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer}
+
 #kcm{position:fixed;inset:0;z-index:430;display:flex;align-items:flex-end;justify-content:center}
 #kcm[hidden]{display:none}
 #kcm .kc-bg{position:absolute;inset:0;background:rgba(20,14,6,.55)}
@@ -2966,9 +2995,9 @@ d.textContent="wx "+(window.__wxRaw||"-")+"\nfps "+fps.toFixed(0)+" / dpr "+devi
 <script>
 (function(){
 /* 口コミ掲示板。設定が入るまで非表示。FORM=Googleフォームの送信先(formResponse)、ENT=各質問のentry番号、CSV=公開用シートのCSV */
-var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[{"nick": "yamato", "age": "40代", "sex": "男性", "what": "結果を出さないお悩み相談", "msg": "進むべき道が見えない私に道標を見出してくれたのが”りばたん”でした\n上手く言語化出来ずにいる私の一言一言を的確に拾い上げてくれます\nそこから導き出されたりばたん視点からのアドバイスがまた私の心にビビるくらいに響きこれから進むべき道へと明かりを灯してくれました"}]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,age,sex,what,msg}] */
+var KC={FORM:"https://docs.google.com/forms/d/e/1FAIpQLScEX0pcwFS3LCAK4QbXt9ikSpjIMvCIyjJ7GhSErPP6mByGbw/formResponse",ENT:{nick:"entry.2141852227",age:"entry.484644307",sex:"entry.1659145770",what:"entry.1372542369",msg:"entry.2073231803"},CSV:"",ITEMS:[{"nick": "yamato", "c": 20, "age": "40代", "sex": "男性", "what": "結果を出さないお悩み相談", "msg": "進むべき道が見えない私に道標を見出してくれたのが”りばたん”でした\n上手く言語化出来ずにいる私の一言一言を的確に拾い上げてくれます\nそこから導き出されたりばたん視点からのアドバイスがまた私の心にビビるくらいに響きこれから進むべき道へと明かりを灯してくれました"}]};/* ITEMS: 公開OKの口コミを手で追加する場合 [{nick,c(1〜29),age,sex,what,msg}] */
 var sec=document.getElementById("kuchikomi");if(!sec||!KC.FORM)return;sec.hidden=false;
-var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ"};
+var m=document.getElementById("kcm");document.body.appendChild(m);var f=document.getElementById("kcForm"),dn=document.getElementById("kcDone"),er=document.getElementById("kcErr"),msg=document.getElementById("kcMsg"),cnt=document.getElementById("kcCnt"),val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*29)};
 function openM(){f.hidden=false;dn.hidden=true;er.hidden=true;m.hidden=false;document.body.style.overflow="hidden"}
 function closeM(){m.hidden=true;document.body.style.overflow=""}
 document.getElementById("kcOpen").addEventListener("click",openM);
@@ -2979,6 +3008,10 @@ var FB=["結果を出さないお悩み相談","りばたんとお食事","り�
 function buildRad(){var box=document.getElementById("kcWhat"),names=[].map.call(document.querySelectorAll("#menu .grid .card h3"),function(h){return h.textContent.replace(/\s+/g,"")}).filter(Boolean);if(names.length<3)names=FB;box.innerHTML="";val.what="";names.concat(["ほかの内容"]).forEach(function(n){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.textContent=n;box.appendChild(b)})}
 document.getElementById("kcWhat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on");x.setAttribute("aria-checked","false")});b.classList.add("on");b.setAttribute("aria-checked","true");val.what=b.textContent});
 buildRad();
+var pk=document.getElementById("kcPick");function cimg(n){return "chars/c"+(n<10?"0":"")+n+".webp"}
+function buildPick(){pk.innerHTML="";for(var n=1;n<=29;n++){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",n===val.c?"true":"false");b.dataset.n=n;b.className=n===val.c?"on":"";var im=document.createElement("img");im.alt="";im.loading="lazy";im.src=cimg(n);b.appendChild(im);pk.appendChild(b)}}
+pk.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;val.c=+b.dataset.n;[].forEach.call(pk.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false")})});
+buildPick();
 msg.addEventListener("input",function(){cnt.textContent=msg.value.length});
 function fail(t){er.textContent=t;er.hidden=false}
 f.addEventListener("submit",function(e){e.preventDefault();er.hidden=true;
@@ -2989,20 +3022,31 @@ if(text.length<10)return fail("感想を10文字以上で書いてください�
 if(/(\d[\d\-\s]{8,}\d|https?:\/\/|@[\w.]+\.[a-z]{2,})/i.test(text+document.getElementById("kcNick").value))return fail("電話番号・URL・メールアドレスは書かないでください");
 var last=0,n=0;try{last=+localStorage.getItem("kc_last")||0;n=+localStorage.getItem("kc_n_"+new Date().toDateString())||0}catch(x){}
 if(Date.now()-last<60000)return fail("続けての投稿は、少し時間をあけてください");if(n>=3)return fail("投稿は1日3回までです");
-var fd=new FormData(),E=KC.ENT;fd.append(E.nick,document.getElementById("kcNick").value.trim()||"匿名さん");fd.append(E.age,val.age);fd.append(E.sex,val.sex);fd.append(E.what,what);fd.append(E.msg,text);
+var fd=new FormData(),E=KC.ENT;fd.append(E.nick,(document.getElementById("kcNick").value.trim()||"匿名さん")+"【c"+(val.c<10?"0":"")+val.c+"】");fd.append(E.age,val.age);fd.append(E.sex,val.sex);fd.append(E.what,what);fd.append(E.msg,text);
 var go=document.getElementById("kcGo");go.disabled=true;go.textContent="送信中…";
 fetch(KC.FORM,{method:"POST",mode:"no-cors",body:fd}).then(function(){try{localStorage.setItem("kc_last",String(Date.now()));localStorage.setItem("kc_n_"+new Date().toDateString(),String(n+1))}catch(x){}
-f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";buildRad();val={age:"ひみつ",sex:"ひみつ"};[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
+f.hidden=true;dn.hidden=false;f.reset();cnt.textContent="0";buildRad();val={age:"ひみつ",sex:"ひみつ",c:1+Math.floor(Math.random()*29)};buildPick();[].forEach.call(m.querySelectorAll(".kc-ch"),function(g){[].forEach.call(g.children,function(x,i){x.classList.toggle("on",x.textContent==="ひみつ")})})})
 .catch(function(){fail("送信できませんでした。通信を確認してもう一度お試しください")}).then(function(){go.disabled=false;go.textContent="この内容で送る"})});
 /* 公開された口コミ(シートの「公開」列に○がある行だけ) */
 function csv(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}else if(ch==="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!=="\r")c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
-var list=document.getElementById("kcList"),em=document.getElementById("kcEmpty"),shown=0,rows=[];
-function card(o){var d=document.createElement("div");d.className="kc-c";var a=document.createElement("p");a.className="kc-m";var b=document.createElement("b");b.textContent=o.nick||"匿名さん";a.appendChild(b);var meta=[o.age,o.sex].filter(function(x){return x&&x!=="ひみつ"}).join("・");if(meta)a.appendChild(document.createTextNode("　"+meta));d.appendChild(a);if(o.what){var w=document.createElement("p");w.className="kc-w";w.textContent="お願いしたこと：" + o.what;d.appendChild(w)}var p=document.createElement("p");p.className="kc-b";p.textContent=o.msg;d.appendChild(p);return d}
-function more(){var mb=list.querySelector(".kc-more");if(mb)mb.remove();rows.slice(shown,shown+10).forEach(function(o){list.appendChild(card(o))});shown+=10;if(shown<rows.length){var b=document.createElement("button");b.type="button";b.className="kc-more";b.textContent="もっと見る";b.onclick=more;list.appendChild(b)}}
-if(KC.CSV){fetch(KC.CSV,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var T=csv(t),h=T.shift()||[],ix=function(k){for(var i=0;i<h.length;i++)if(h[i].indexOf(k)>-1)return i;return -1},c={t:ix("タイムスタンプ"),nick:ix("ニックネーム"),age:ix("年代"),sex:ix("性別"),what:ix("レンタル内容"),msg:ix("感想"),pub:ix("公開")};
+var stage=document.getElementById("kcStage"),track=document.getElementById("kcTrack"),bub=document.getElementById("kcBub"),tip=document.getElementById("kcTip"),em=document.getElementById("kcEmpty"),rows=[],cur=-1;
+function hs(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
+function norm(o){var nk=(o.nick||"").trim(),c=+o.c||0,mm=/【c(\d{1,2})】\s*$/.exec(nk);if(mm){nk=nk.replace(mm[0],"").trim();if(!c)c=+mm[1]}nk=nk||"匿名さん";if(c<1||c>29)c=1+hs(nk+(o.msg||""))%29;return{nick:nk,age:o.age,sex:o.sex,what:o.what,msg:o.msg,c:c}}
+function tail(){var b=track.children[cur];if(!b)return;var sr=stage.getBoundingClientRect(),br=b.getBoundingClientRect(),x=br.left+br.width/2-sr.left;x=Math.max(30,Math.min(sr.width-30,x));bub.style.setProperty("--tx",x.toFixed(0)+"px")}
+function pick(i,fromUser){cur=i;[].forEach.call(track.children,function(x,k){var on=k===i;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false")});var o=rows[i],meta=[o.age,o.sex].filter(function(x){return x&&x!=="ひみつ"}).join("・");
+bub.innerHTML="";var p=document.createElement("p");p.className="kc-bm";var nb=document.createElement("b");nb.textContent=o.nick;p.appendChild(nb);if(meta)p.appendChild(document.createTextNode("　"+meta));bub.appendChild(p);
+if(o.what){var w=document.createElement("span");w.className="kc-bw";w.textContent=o.what;bub.appendChild(w)}
+var t=document.createElement("p");t.className="kc-bt";t.textContent=o.msg;bub.appendChild(t);
+if(fromUser){var b=track.children[i];try{track.scrollTo({left:b.offsetLeft-(track.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}catch(x){}}
+tail();setTimeout(tail,420)}
+function build(){rows=rows.map(norm);if(!rows.length){em.hidden=false;return}
+stage.hidden=false;rows.forEach(function(o,i){var b=document.createElement("button");b.type="button";b.className="kc-p";b.setAttribute("role","option");var im=document.createElement("img");im.alt="";im.loading=i<6?"eager":"lazy";im.decoding="async";im.src=cimg(o.c);im.style.setProperty("--d",(-(i%7)*.45).toFixed(2)+"s");var nm=document.createElement("span");nm.textContent=o.nick;b.appendChild(im);b.appendChild(nm);track.appendChild(b)});
+track.addEventListener("click",function(e){var b=e.target.closest(".kc-p");if(!b)return;pick([].indexOf.call(track.children,b),true)});
+track.addEventListener("scroll",tail,{passive:true});window.addEventListener("resize",tail);
+pick(0,false);if(track.scrollWidth>track.clientWidth+6)tip.textContent="キャラをタップで口コミが出ます　←スワイプで入れ替え→";requestAnimationFrame(function(){if(track.scrollWidth>track.clientWidth+6)tip.textContent="キャラをタップで口コミが出ます　←スワイプで入れ替え→"})}
+if(KC.CSV){fetch(KC.CSV,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var T=csv(t),h=T.shift()||[],ix=function(k){for(var i=0;i<h.length;i++)if(h[i].indexOf(k)>-1)return i;return -1},c={nick:ix("ニックネーム"),age:ix("年代"),sex:ix("性別"),what:ix("レンタル内容"),msg:ix("感想"),pub:ix("公開")};
 if(c.pub<0||c.msg<0){em.hidden=false;return}
-rows=T.filter(function(r){return /^(○|〇|TRUE|公開|ok|OK)$/.test((r[c.pub]||"").trim())&&(r[c.msg]||"").trim()}).map(function(r){return{nick:r[c.nick],age:r[c.age],sex:r[c.sex],what:r[c.what],msg:r[c.msg]}}).reverse();
-if(!rows.length){em.hidden=false;return}more()}).catch(function(){em.hidden=false})}else if(KC.ITEMS.length){rows=KC.ITEMS.slice().reverse();more()}else em.hidden=false;
+rows=T.filter(function(r){return /^(○|〇|TRUE|公開|ok|OK)$/.test((r[c.pub]||"").trim())&&(r[c.msg]||"").trim()}).map(function(r){return{nick:r[c.nick],age:r[c.age],sex:r[c.sex],what:r[c.what],msg:r[c.msg]}}).reverse();build()}).catch(function(){em.hidden=false})}else{rows=KC.ITEMS.slice().reverse();build()}
 })();
 </script>
 </body>

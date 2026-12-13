@@ -2662,19 +2662,20 @@ o.addEventListener("click",function(e){if(e.target===o||e.target.closest(".cl"))
 render();load();
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on");var c=o.querySelector(".cl");if(c&&c.focus)c.focus({preventScroll:true})})})}
 /* ---- 昨日の結果発表(0時以降に入った、昨日参加した人だけ) ---- */
-function yList(ys,yd){var dY=dn(new Date(Date.now()-864e5)),npc=[],i;
+function yList(ys,yd,yb){var dY=dn(new Date(Date.now()-864e5)),npc=[],i;
 for(i=0;i<NPC.length;i++)npc.push({c:NPC[i][0],n:NPC[i][1],s:gainDay(i,dY)});
 var me={c:myCC(),n:"変態No."+myNo(),s:ys,me:true},mx=0n;npc.forEach(function(x){if(x.s>mx)mx=x.s});
 if(ys>mx){var ord=npc.map(function(x,q){return q}).sort(function(a,b){return npc[a].s>npc[b].s?-1:1});var p1=BigInt(90+hash(ord[0],dY)%8),p2=BigInt(80+hash(ord[1],dY)%8);npc[ord[0]].s=ys*p1/100n;if(hash(ord[1],dY)%3!==0)npc[ord[1]].s=ys*p2/100n}
-var all=npc.concat([me]);all.sort(function(a,b){return a.s>b.s?-1:a.s<b.s?1:(a.me?-1:b.me?1:0)});return all}
-function showY(y){if(document.getElementById("yrk"))return;var ys=BigInt(y.s),all=yList(ys),ri=0,i;for(i=0;i<all.length;i++)if(all[i].me)ri=i;
+var real=[],mn=srvNo();if(yb&&yb.top)yb.top.forEach(function(x){if(mn&&x.no===mn)return;try{var bs=BigInt(x.s);if(bs>0n)real.push({c:x.cc||"",n:"変態No."+("000"+x.no).slice(-Math.max(4,String(x.no).length)),s:bs})}catch(e){}});
+var all=npc.concat(real,[me]);all.sort(function(a,b){return a.s>b.s?-1:a.s<b.s?1:(a.me?-1:b.me?1:0)});all.ytotal=npc.length+(yb?(+yb.count||0)+(yb.mine==null?1:0):1);if(all.ytotal<all.length)all.ytotal=all.length;return all}
+function showY(y,yb){if(document.getElementById("yrk"))return;var ys=BigInt(y.s),all=yList(ys,0,yb),ri=0,i;for(i=0;i<all.length;i++)if(all[i].me)ri=i;
 var ky=y.k.split("-"),dt=(+ky[1])+"/"+(+ky[2]);
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nmH(x){if(x.me)return"変態No."+myNo()+"(あなた)";var k=x.n.indexOf(" ");return k>0?'<small>'+esc(x.n.slice(0,k))+'</small>'+esc(x.n.slice(k+1)):esc(x.n)}
 var o=document.createElement("div");o.id="yrk";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
 var rows="",med=["👑","🥈","🥉"];
 for(i=0;i<3;i++)rows+='<li class="y'+(i+1)+(all[i].me?' you':'')+'"><span class="ym">'+med[i]+'</span><span class="yn">'+(i+1)+'位</span><span class="yf">'+flagH(all[i].c)+'</span><span class="yt">'+nmH(all[i])+'</span><span class="ys">'+fmt(all[i].s)+'点</span></li>';
-o.innerHTML='<i class="yfl"></i><div class="yc"><p class="yh"><small>'+dt+' デイリー</small>昨日のりばゲッチュウ<br>結果発表</p><ol class="yp">'+rows+'</ol><p class="yme">あなたは<b>'+(ri+1)+'位</b><span>'+all.length+'人中 ・ '+fmt(ys)+'点</span></p><button type="button" class="yx">とじる</button></div>';
+o.innerHTML='<i class="yfl"></i><div class="yc"><p class="yh"><small>'+dt+' デイリー</small>昨日のりばゲッチュウ<br>結果発表</p><ol class="yp">'+rows+'</ol><p class="yme">あなたは<b>'+(ri+1)+'位</b><span>'+all.ytotal+'人中 ・ '+fmt(ys)+'点</span></p><button type="button" class="yx">とじる</button></div>';
 document.body.appendChild(o);
 var li=o.querySelectorAll(".yp li"),tm=[],done=false;
 function tone(f,d,v){try{if(window.__libWant&&!window.__libWant())return;var c=window.__sfxctx&&window.__sfxctx();if(!c)return;var t=c.currentTime,os=c.createOscillator(),g=c.createGain();os.type="triangle";os.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(g);g.connect(c.destination);os.start(t);os.stop(t+d+.05)}catch(e){}}
@@ -2686,6 +2687,7 @@ function close(){tm.forEach(clearTimeout);o.classList.remove("on");setTimeout(fu
 o.addEventListener("click",function(e){if(e.target.closest(".yx")){close();return}if(!o.classList.contains("fin"))all_()});
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on")})});
 lss("lib_yshown",y.k)}
+function showYS(y){if(!on()){showY(y);return}var dn_=false;function g(d){if(dn_)return;dn_=true;showY(y,d)}rpc("lb_yboard",{p_no:srvNo()},4000).then(g,function(){g(null)});setTimeout(function(){g(null)},4500)}
 window.__yPending=function(){try{var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;return!!(y&&y.k===yk&&lsg("lib_yshown")!==y.k&&/^\d+$/.test(y.s)&&BigInt(y.s)>0n)}catch(e){return false}};
 (function(){var tries=0,vis=0,lastB=0;function go(){var S=snaps(),y=S.y,yk=keys(new Date(Date.now()-864e5)).d;if(!y||y.k!==yk||lsg("lib_yshown")===y.k||!/^\d+$/.test(y.s)||BigInt(y.s)<=0n)return;
 var now=Date.now(),site=document.getElementById("site");
@@ -2693,8 +2695,8 @@ if(document.getElementById("lbn")||document.getElementById("rkv"))lastB=now;
 if(!site||site.hidden||document.documentElement.classList.contains("in-gate")){vis=0}else if(!vis)vis=now;
 /* ログインボーナス(扉を抜けて約2秒後に出る)とその後の得点報告が終わってから、結果発表を出す */
 if(!vis||now-vis<4200||(lastB&&now-lastB<1600)||document.getElementById("lbn")||document.getElementById("rkv")){if(++tries<2400)setTimeout(go,500);return}
-showY(y)}
-if(/[?&]ydemo=1/.test(location.search)){setTimeout(function(){showY({k:"2026-12-01",s:String(myTot()>0n?myTot():5n*(10n**63n))})},800)}else setTimeout(go,1500)})();
+showYS(y)}
+if(/[?&]ydemo=1/.test(location.search)){setTimeout(function(){showYS({k:"2026-12-01",s:String(myTot()>0n?myTot():5n*(10n**63n))})},800)}else setTimeout(go,1500)})();
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".lrk");if(b){e.stopPropagation();open_()}},true);
 })();
 /* 扉の先のタイトル: ログインボーナスを閉じてから、霞が晴れて虹色が現れる */
